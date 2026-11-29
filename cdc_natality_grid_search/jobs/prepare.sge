@@ -1,0 +1,17 @@
+#!/bin/bash -l
+# Submit from cdc_natality_grid_search: qsub jobs/prepare.sge [prepare options]
+#$ -N natality_grid_prep
+#$ -cwd
+#$ -V
+#$ -pe omp 1
+#$ -l h_rt=120:00:00
+#$ -l mem_per_core=8G
+#$ -o logs/prepare.$JOB_ID.out
+#$ -e logs/prepare.$JOB_ID.err
+
+set -euo pipefail
+module load python3/3.13.8
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+python src/prepare_grid.py "$@"

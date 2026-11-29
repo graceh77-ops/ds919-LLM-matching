@@ -1,0 +1,40 @@
+{
+  "purpose": "timing_and_code_check_only",
+  "status": "completed",
+  "config": "C:\\Users\\grace\\Desktop\\LLM_Matching\\ds919-LLM-matching\\acic2016_weight_search\\config\\experiment.json",
+  "data_dir": "C:\\Users\\grace\\Desktop\\LLM_Matching\\ds919-LLM-matching\\acic2016\\data\\raw\\full_data",
+  "settings": [
+    1
+  ],
+  "replication_files_by_setting": {
+    "1": [
+      "zymu_13.csv",
+      "zymu_336720322.csv",
+      "zymu_336720327.csv",
+      "zymu_336720328.csv",
+      "zymu_336720331.csv"
+    ]
+  },
+  "searched_fields": [
+    "x_1"
+  ],
+  "starts": [
+    "identity"
+  ],
+  "multipliers": [
+    0.1,
+    0.5,
+    1.0,
+    2.0,
+    10.0
+  ],
+  "max_sweeps": 1,
+  "workers": 4,
+  "candidate_workers": 4,
+  "candidate_evaluations": 6,
+  "elapsed_seconds": 13.032799899985548,
+  "mean_candidate_evaluation_seconds": 1.7632769600139,
+  "p95_candidate_evaluation_seconds": 2.3403249800205232,
+  "held_out_evaluation_performed": false,
+  "output_dir": "C:\\Users\\grace\\Desktop\\LLM_Matching\\ds919-LLM-matching\\acic2016_weight_search\\results\\pilot_runs\\pilot_20261120T052020Z"
+}

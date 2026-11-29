@@ -1,0 +1,17 @@
+#!/bin/bash -l
+# Submit from cdc_natality_grid_search after every grid shard has completed.
+#$ -N natality_grid_merge
+#$ -cwd
+#$ -V
+#$ -pe omp 1
+#$ -l h_rt=24:00:00
+#$ -l mem_per_core=8G
+#$ -o logs/merge.$JOB_ID.out
+#$ -e logs/merge.$JOB_ID.err
+
+set -euo pipefail
+module load python3/3.13.8
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+python src/merge_grid.py "$@"
