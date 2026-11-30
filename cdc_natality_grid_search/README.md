@@ -41,7 +41,20 @@ shards, each covering 243 multiplier combinations evaluated from both starts:
 ```bash
 qsub -t 1-2187 -tc 5 jobs/grid_shard.sge \
   --prepared-dir results/grid_95_5_five_1pct_20261130 \
-  --prefix-dimensions 7
+  --prefix-dimensions 7 \
+  --batch-size 8 --checkpoint-every 1
+```
+
+Each shard has a 24-hour wall-time limit and checkpoints after every batch.
+If tasks are interrupted, resubmit the full array with `--resume`; completed
+shards exit without rerunning and incomplete shards continue from their last
+checkpoint:
+
+```bash
+qsub -t 1-2187 -tc 5 jobs/grid_shard.sge \
+  --prepared-dir results/grid_95_5_five_1pct_20261130 \
+  --prefix-dimensions 7 \
+  --batch-size 8 --checkpoint-every 1 --resume
 ```
 
 After all 2,187 tasks finish, merge and evaluate the selected weights on the

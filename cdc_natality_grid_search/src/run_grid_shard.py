@@ -32,7 +32,7 @@ def main() -> int:
     parser.add_argument("--shard-index", type=int, required=True)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=0)
-    parser.add_argument("--checkpoint-every", type=int, default=10)
+    parser.add_argument("--checkpoint-every", type=int, default=1)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
 
@@ -97,7 +97,7 @@ def main() -> int:
             validation_folds.append(pickle.load(stream))
     reference_att = float(manifest["reference_aipw_att_g"])
 
-    batch_size = args.batch_size or max(8, args.workers * 8)
+    batch_size = args.batch_size or max(4, args.workers * 2)
     suffix_start = int(state["next_suffix_index"])
     elapsed_before = float(state.get("elapsed_seconds_total", 0.0))
     started = time.perf_counter()
