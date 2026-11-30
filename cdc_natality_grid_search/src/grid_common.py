@@ -42,8 +42,10 @@ DEFAULT_WEIGHTS = (
     / "20261102T060435Z"
     / "weights.json"
 )
-MULTIPLIERS = (0.1, 0.5, 1.0, 2.0, 10.0)
+MULTIPLIERS = (0.1, 1.0, 10.0)
 STARTS = ("identity", "llm")
+MATCHING_FOLDS = 5
+MATCHING_FRACTION = 0.05
 
 
 def _atomic_json(path: Path, value: Mapping[str, Any]) -> None:
@@ -70,80 +72,65 @@ def read_weights(path: Path) -> dict[str, float]:
     return weights
 
 
-def _partition_batches(
-    input_path: Path, seed: int, matching_fraction: float
-) -> Iterable[tuple[pd.DataFrame, np.ndarray]]:
-    """Repeatably label rows as matching-pool (True) or reference-pool (False)."""
+def _partition_batches(input_path: Path, seed: int) -> Iterable[tuple[pd.DataFrame, np.ndarray]]:
+    """Assign disjoint, approximately 1% matching groups; label reference rows -1."""
     rng = np.random.default_rng(seed)
     for frame in _read_input_chunks(input_path):
-        matching = rng.random(len(frame)) < matching_fraction
-        yield frame, matching
+        u = rng.random(len(frame))
+        group = np.full(len(frame), -1, dtype=np.int8)
+        matching = u < MATCHING_FRACTION
+        group[matching] = np.floor(u[matching] * 100).astype(np.int8)
+        yield frame, group
 
 
-def split_reference_and_sample_matching_pool(
-    input_path: Path,
-    matching_fraction: float,
-    pilot_rows: int,
-    seed: int,
-) -> tuple[Callable[[], Iterable[pd.DataFrame]], dict[str, int], pd.DataFrame]:
-    """Stream the reference complement and sample only from the matching pool."""
-    if not 0 < matching_fraction < 1:
-        raise ValueError("matching_fraction must be between 0 and 1.")
-    reference_rows = reference_treated = matching_rows = 0
-    priorities = np.empty(0, dtype=np.float64)
-    selected_ids = np.empty(0, dtype=np.int64)
-    reservoir_rng = np.random.default_rng(seed + 1)
-
-    for frame, matching_mask in _partition_batches(input_path, seed, matching_fraction):
+def split_reference_and_five_matching_groups(
+    input_path: Path, seed: int
+) -> tuple[Callable[[], Iterable[pd.DataFrame]], dict[str, int], list[pd.DataFrame]]:
+    """Use ~95% as reference and retain five disjoint ~1% matching groups."""
+    reference_rows = reference_treated = 0
+    group_counts = [0] * MATCHING_FOLDS
+    group_treated = [0] * MATCHING_FOLDS
+    for frame, group in _partition_batches(input_path, seed):
         treatment = frame["treatment_binary"].to_numpy(dtype=np.int8)
         if not np.isin(treatment, (0, 1)).all():
             raise ValueError("treatment_binary must contain only 0 and 1.")
-        reference_mask = ~matching_mask
+        reference_mask = group < 0
         reference_rows += int(reference_mask.sum())
         reference_treated += int(treatment[reference_mask].sum())
-        matching_rows += int(matching_mask.sum())
-
-        ids = frame.loc[matching_mask, "record_number"].to_numpy(dtype=np.int64)
-        new_priorities = reservoir_rng.random(len(ids))
-        combined_priorities = np.concatenate((priorities, new_priorities))
-        combined_ids = np.concatenate((selected_ids, ids))
-        if len(combined_ids) > pilot_rows:
-            keep = np.argpartition(combined_priorities, pilot_rows - 1)[:pilot_rows]
-            priorities = combined_priorities[keep]
-            selected_ids = combined_ids[keep]
-        else:
-            priorities = combined_priorities
-            selected_ids = combined_ids
-
-    if matching_rows < pilot_rows:
-        raise ValueError(f"The matching pool has only {matching_rows:,} rows; requested {pilot_rows:,}.")
+        for fold in range(MATCHING_FOLDS):
+            mask = group == fold
+            group_counts[fold] += int(mask.sum())
+            group_treated[fold] += int(treatment[mask].sum())
     reference_counts = {
         "rows": reference_rows,
         "treated": reference_treated,
         "controls": reference_rows - reference_treated,
-        "matching_pool_rows": matching_rows,
+        "matching_pool_rows": int(sum(group_counts)),
+        "matching_group_rows": group_counts,
+        "matching_group_treated": group_treated,
     }
-    id_set = set(selected_ids.tolist())
-    sample_frames = []
-    for frame, matching_mask in _partition_batches(input_path, seed, matching_fraction):
-        selected = matching_mask & frame["record_number"].isin(id_set).to_numpy()
-        if selected.any():
-            sample_frames.append(frame.loc[selected].copy())
-    sample = pd.concat(sample_frames, ignore_index=True)
-    if len(sample) != pilot_rows or sample["record_number"].duplicated().any():
-        raise RuntimeError("Failed to extract the requested unique matching-pool pilot sample.")
+
+    group_frames: list[list[pd.DataFrame]] = [[] for _ in range(MATCHING_FOLDS)]
+    for frame, group in _partition_batches(input_path, seed):
+        for fold in range(MATCHING_FOLDS):
+            selected = group == fold
+            if selected.any():
+                group_frames[fold].append(frame.loc[selected].copy())
+    groups = [pd.concat(parts, ignore_index=True) for parts in group_frames]
+    if any(len(group) != group_counts[i] for i, group in enumerate(groups)):
+        raise RuntimeError("Matching group extraction did not reproduce the partition counts.")
 
     def reference_batches() -> Iterable[pd.DataFrame]:
-        for frame, matching_mask in _partition_batches(input_path, seed, matching_fraction):
-            rows = frame.loc[~matching_mask]
+        for frame, group in _partition_batches(input_path, seed):
+            rows = frame.loc[group < 0]
             if not rows.empty:
                 yield rows.reset_index(drop=True)
 
-    return reference_batches, reference_counts, sample
+    return reference_batches, reference_counts, groups
 
 
-def split_matching_pilot(sample: pd.DataFrame, seed: int) -> dict[str, pd.DataFrame]:
-    """Stratify the matching-only pilot 60/20/20 by treatment and birth year."""
+def split_matching_group(sample: pd.DataFrame, seed: int) -> dict[str, pd.DataFrame]:
+    """Stratify one matching group 60/20/20 by treatment and birth year."""
     rng = np.random.default_rng(seed)
     indices: dict[str, list[int]] = {name: [] for name in ("train", "validation", "test")}
     for key, group in sample.groupby(["treatment_binary", "birth_year"], sort=True, observed=True):
@@ -151,7 +138,7 @@ def split_matching_pilot(sample: pd.DataFrame, seed: int) -> dict[str, pd.DataFr
         n_train = int(round(0.6 * len(shuffled)))
         n_validation = int(round(0.2 * len(shuffled)))
         if min(n_train, n_validation, len(shuffled) - n_train - n_validation) < 1:
-            raise ValueError(f"Pilot sample too small for treatment-by-year stratum {key}.")
+            raise ValueError(f"Matching group too small for treatment-by-year stratum {key}.")
         indices["train"].extend(shuffled[:n_train].tolist())
         indices["validation"].extend(shuffled[n_train:n_train + n_validation].tolist())
         indices["test"].extend(shuffled[n_train + n_validation:].tolist())
