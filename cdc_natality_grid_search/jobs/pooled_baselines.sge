@@ -1,0 +1,17 @@
+#!/bin/bash -l
+# Submit from cdc_natality_grid_search: qsub jobs/pooled_baselines.sge [options]
+#$ -N natality_poolbase
+#$ -cwd
+#$ -V
+#$ -pe omp 4
+#$ -l h_rt=24:00:00
+#$ -l mem_per_core=8G
+#$ -o logs/pooled_baselines.$JOB_ID.out
+#$ -e logs/pooled_baselines.$JOB_ID.err
+
+set -euo pipefail
+module load python3/3.13.8
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+python src/run_pooled_baselines.py --workers "${NSLOTS:-1}" "$@"
