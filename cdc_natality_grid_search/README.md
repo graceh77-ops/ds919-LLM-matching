@@ -70,3 +70,33 @@ Results include each fold's test metrics in `test_results_by_fold.csv` and
 their aggregate in `test_summary.csv`. The preparation job creates the AIPW
 reference and matching samples anew so the reference is disjoint from all five
 matching groups.
+
+## Fixed baseline comparison on the same prepared data
+
+`run_baseline_comparison.py` evaluates identity, PCA, and propensity-logit
+baselines plus one set of LLM-weighted methods per supplied prompt-weight file.
+Each LLM weight file must contain the eleven source-covariate scores and
+`PROPENSITY_SCORE`. The script fits the same fold-specific transforms and
+scores all supplied variants on the same train, validation, and untouched test
+splits. It does not select a prompt from the test results.
+Each PS-augmented LLM variant uses its own prompt's score for the propensity
+coordinate, including the new causal-assessment prompt's separate assessment
+of that coordinate as a matching feature. The comparison therefore evaluates
+each complete prompt-generated weight vector, including its propensity-score
+weight.
+
+After generating the third prompt's weights and placing all three files on the
+SCC, run from `cdc_natality_grid_search/` with the same prepared directory used
+for the grid:
+
+```bash
+qsub jobs/baseline_comparison.sge \
+  --prepared-dir results/grid_95_5_five_1pct_20261130 \
+  --output-dir results/baseline_prompt_comparison_20261201 \
+  --llm-weights "prior=../cdc natality/results/path/to/prior/weights.json" \
+  --llm-weights "evidence=../cdc natality/results/path/to/evidence/weights.json" \
+  --llm-weights "causal=../cdc natality/results/path/to/causal_assessment/weights.json"
+```
+
+Use a new output directory for each run. The output includes per-fold results,
+split summaries, and metadata identifying each weight vector.

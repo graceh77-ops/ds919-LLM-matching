@@ -1,0 +1,14 @@
+{
+  "BMI_R": 7.5,
+  "CIG0_R": 10.0,
+  "MAGER": 7.5,
+  "MEDUC": 7.5,
+  "MRACEHISP": 7.5,
+  "PRIORDEAD": 5.0,
+  "PRIORLIVE": 7.5,
+  "RF_PDIAB": 5.0,
+  "RF_PHYPE": 5.0,
+  "SEX": 2.5,
+  "birth_year": 5.0,
+  "PROPENSITY_SCORE": 7.5
+}

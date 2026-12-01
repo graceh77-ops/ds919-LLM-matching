@@ -1,0 +1,1 @@
+{"MAGER": 6, "MRACEHISP": 7, "MEDUC": 6, "CIG0_R": 9, "PRIORLIVE": 6, "PRIORDEAD": 4, "BMI_R": 7, "RF_PDIAB": 5, "RF_PHYPE": 5, "SEX": 8, "birth_year": 5, "PROPENSITY_SCORE": 10}
