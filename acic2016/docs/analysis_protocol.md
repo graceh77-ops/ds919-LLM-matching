@@ -71,6 +71,23 @@ the same replication. Resolve exact distance ties by original row order.
   for numerical optimization; with an unpenalized linear logit and intercept,
   this is a reparameterization of the same model. Record a fitting failure
   rather than silently changing the model specification.
+- **PS-augmented identity, PCA, and LLM methods:** use the same fitted
+  propensity model, append its predicted probability to the 79 encoded columns,
+  and match on the resulting 80-column representation. This is the generated
+  59th source-level coordinate; it is a summary derived from treatment and the
+  original covariates, not a new independently measured characteristic and not
+  a residualization of omitted covariates. The augmented LLM vector has one
+  score for each of `x_1` through `x_58` plus `propensity_score`. Map the first
+  58 scores to their encoded columns and the final score to the probability
+  coordinate, then normalize the expanded 80-column diagonal to mean 1. The
+  propensity-score coordinate uses the predicted probability, while the
+  standalone PSM comparator continues to use its logit.
+
+The PS-augmented LLM comparison uses two separately elicited vectors: a
+prior-judgment prompt that restricts scores to the prompt's descriptions, and
+an evidence-focused prompt that permits established epidemiologic evidence or
+strong biological rationale. Keep the model and generation settings the same
+and evaluate both vectors on the same replications in one benchmark run.
 
 For covariance-based distances, estimate covariance with `ddof = 1`. Floor
 eigenvalues at `1e-8` times the largest eigenvalue before inverse-square-root
@@ -93,6 +110,13 @@ replication rather than repeating them as if they were separate method
 estimates. Aggregate results by method within each setting and across all 77
 settings; retain per-replication results for analysis. Treat the 7,700
 replications as simulation replications, not independent real-world cohorts.
+As a secondary setting-level view, pool the treated units across the
+replications within each setting by weighting each replication's matched ATT
+and realized SATT by its treated count. Matching remains within each
+replication; do not match units across replications or pool across distinct
+settings. The full runner writes this view to
+`summary_pooled_by_setting.csv`; it complements rather than replaces the
+per-replication errors and RMSE.
 For matched ATT uncertainty, use a control-clustered standard error of paired
 treated-minus-matched-control differences, clustering on matched control ID to
 account for control reuse. Report it as a matching-estimator uncertainty

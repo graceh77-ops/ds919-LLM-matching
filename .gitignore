@@ -1,6 +1,18 @@
 # Individual-level raw and processed data in each dataset application folder
 data/
 
+# Generated weight-search outputs and scheduler logs
+/acic2016_weight_search/results/*
+!/acic2016_weight_search/results/.gitkeep
+/acic2016_weight_search/logs/*
+!/acic2016_weight_search/logs/.gitkeep
+
+# CDC pilot outputs and scheduler logs
+/cdc natality/results/weight_search_pilots/*
+!/cdc natality/results/weight_search_pilots/.gitkeep
+/cdc natality/logs/*
+!/cdc natality/logs/.gitkeep
+
 # API keys and local settings
 .env
 .env.*

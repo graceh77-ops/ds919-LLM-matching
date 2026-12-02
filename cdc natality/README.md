@@ -99,6 +99,66 @@ workspaces still use RAM, so check available memory before a full run. Reference
 weight and propensity quantiles are estimated from a bounded random sample;
 their sample sizes and approximate status are recorded in the detailed output.
 
+## Coordinate and grid search pilot
+
+The pilot samples 30,000 singleton births, splits them 60/20/20 by
+treatment-by-year strata, and runs coordinate search from identity and current
+PS-augmented LLM weights. Its restricted five-level grid varies
+`CIG0_R`, `MAGER`, and `PROPENSITY_SCORE` around the LLM vector (125 candidates;
+other weights stay fixed). AIPW is the tuning reference, not known causal
+truth. Pilot test results are for code/timing checks, not study conclusions.
+
+From this directory on SCC, after creating `logs/`, submit:
+
+```bash
+qsub jobs/weight_search_pilot.sge --algorithms both --pilot-rows 30000 \
+  --weights-json results/ps_augmented_matching/deepseek_api/20261102T060435Z/weights.json \
+  --grid-fields CIG0_R MAGER PROPENSITY_SCORE --max-sweeps 1 \
+  --multipliers 0.1 0.5 1 2 10
+```
+
+Use `--algorithms coordinate` or `--algorithms grid` to run one search alone.
+Each run writes a timestamped directory under
+`results/weight_search_pilots/`; the coordinate history, grid candidates,
+validation scores, selected weights, test estimates, and run metadata are
+separate files there.
+
+### Sharded full-vector grid benchmark
+
+`src/prepare_weight_grid_pilot.py`, `src/run_weight_grid_shard.py`, and
+`src/merge_weight_grid_shards.py` implement a disjoint prefix-sharded grid.
+Preparation writes one shared 60/20/20 pilot split. Each shard scores its
+assigned full-vector multiplier combinations from both identity and LLM starts
+on train and validation. The merge step refuses to evaluate test until every
+shard has completed, then evaluates each start's global validation winner once.
+With 12 weight dimensions and five multipliers, each start has 244,140,625
+combinations, or 488,281,250 candidate weight vectors total. Benchmark a shard
+before deciding whether the full search fits the available compute budget.
+
+After pulling the code on SCC, submit preparation from this directory:
+
+```bash
+mkdir -p logs
+qsub jobs/weight_grid_prepare.sge \
+  --pilot-rows 30000 --seed 919 \
+  --weights-json results/ps_augmented_matching/deepseek_api/20261102T060435Z/weights.json \
+  --output-dir results/weight_search_pilots/grid12d_both_starts_benchmark_20261124
+```
+
+After preparation finishes, benchmark shard 0 (25 candidates):
+
+```bash
+qsub -t 1-1 jobs/weight_grid_shard.sge \
+  --prepared-dir results/weight_search_pilots/grid12d_both_starts_benchmark_20261124 \
+  --prefix-dimensions 10
+```
+
+That shard evaluates 25 multiplier combinations (50 weight vectors), with the
+first ten multipliers fixed at `0.1` and all pairs for the final two weights
+covered. Read `shards/prefix10_shard00000000/shard_summary.json` for timing and
+the best validation gaps for each start. A full-array plan should be chosen
+only after using that measurement to estimate runtime and storage.
+
 Python dependencies are listed in the repository-root `requirements.txt`.
 Install them from the repository root with:
 

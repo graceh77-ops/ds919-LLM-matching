@@ -1,0 +1,64 @@
+{
+  "data_dir": "data/raw/full_data",
+  "data": {
+    "settings": "all",
+    "replications_per_setting": 100,
+    "rows_per_replication": 4802,
+    "source_covariate_count": 58,
+    "encoded_column_count": 79
+  },
+  "search": {
+    "scope": "global",
+    "field_set": "all",
+    "algorithm": "coordinate_wise",
+    "candidate_multipliers": [0.1, 0.5, 1, 2, 10],
+    "initializations": ["identity", "llm"],
+    "max_sweeps": 1,
+    "llm_weights": "../acic2016/results/llm_weights/deepseek_api/20261026T234904Z/weights.json"
+  },
+  "pilot": {
+    "settings": [1],
+    "replications": "first:5",
+    "purpose": "timing_and_code_check_only"
+  },
+  "experiment": {
+    "settings": "all",
+    "max_sweeps": 2
+  },
+  "split": {
+    "unit": "replication",
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "test_fraction": 0.2,
+    "seed": 919,
+    "force_training": [
+      {
+        "setting": 1,
+        "replications": [
+          "zymu_13.csv",
+          "zymu_336720322.csv",
+          "zymu_336720327.csv",
+          "zymu_336720328.csv",
+          "zymu_336720331.csv"
+        ]
+      }
+    ]
+  },
+  "objective": {
+    "target": "realized_satt",
+    "metric": "rmse"
+  },
+  "matching": {
+    "method": "generalized_mahalanobis",
+    "ratio": "1:1",
+    "replacement": true,
+    "caliper": null
+  },
+  "outputs": {
+    "directory": "results/pilot_runs",
+    "experiment_directory": "results/full_experiment",
+    "save_candidate_history": true,
+    "save_best_weights": true,
+    "save_run_metadata": true
+  }
+}
