@@ -1,0 +1,17 @@
+#!/bin/bash -l
+# Submit from cdc_natality_grid_search after all 25 scoring tasks finish.
+#$ -N natality_25merge
+#$ -cwd
+#$ -V
+#$ -pe omp 1
+#$ -l h_rt=02:00:00
+#$ -l mem_per_core=4G
+#$ -o logs/merge_25_fixed.$JOB_ID.out
+#$ -e logs/merge_25_fixed.$JOB_ID.err
+
+set -euo pipefail
+module load python3/3.13.8
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+python src/run_25_group_fixed_baselines.py merge "$@"
