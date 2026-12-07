@@ -1,4 +1,4 @@
-"""Prepare, score, and summarize fixed matching methods on 25 disjoint groups."""
+"""Prepare, score, and summarize fixed matching methods on disjoint groups."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from run_baseline_comparison import (
     write_rows,
 )
 
-GROUPS_N = 25
+DEFAULT_GROUPS_N = 25
 
 
 def _method_names(weight_sets: dict[str, Any]) -> list[str]:
@@ -92,20 +92,23 @@ def prepare(args: argparse.Namespace) -> int:
     )
     methods = _method_names(weight_sets)
 
-    print("Reassembling the five 1% groups into the existing 5% matching pool.", flush=True)
+    print("Reassembling the five source folds into the existing 5% matching pool.", flush=True)
     matching_pool = _load_matching_pool(source_root, source_manifest)
     row_count = len(matching_pool)
 
     # Randomize rows within treatment-by-year strata, then distribute each
     # stratum round-robin so every group has a similar treatment/year mix.
     rng = np.random.default_rng(args.seed)
+    groups_n = int(args.groups)
+    if groups_n < 2:
+        raise ValueError("--groups must be at least 2.")
     assignment = np.full(row_count, -1, dtype=np.int16)
     for positions in matching_pool.groupby(
         ["treatment_binary", "birth_year"], sort=True, observed=True
     ).indices.values():
         shuffled = rng.permutation(np.asarray(positions, dtype=np.int64))
-        offset = int(rng.integers(GROUPS_N))
-        assignment[shuffled] = (np.arange(len(shuffled), dtype=np.int64) + offset) % GROUPS_N
+        offset = int(rng.integers(groups_n))
+        assignment[shuffled] = (np.arange(len(shuffled), dtype=np.int64) + offset) % groups_n
     if (assignment < 0).any():
         raise RuntimeError("Some matching-pool rows were not assigned to a group.")
 
@@ -113,7 +116,7 @@ def prepare(args: argparse.Namespace) -> int:
     groups_dir = output / "groups"
     groups_dir.mkdir()
     group_counts = []
-    for group_index in range(GROUPS_N):
+    for group_index in range(groups_n):
         frame = matching_pool.iloc[np.flatnonzero(assignment == group_index)].reset_index(drop=True)
         treated = int(frame["treatment_binary"].sum())
         if treated == 0 or treated == len(frame):
@@ -128,7 +131,7 @@ def prepare(args: argparse.Namespace) -> int:
             "controls": int(len(frame) - treated),
         })
         print(
-            f"Saved group {group_index + 1}/{GROUPS_N}: "
+            f"Saved group {group_index + 1}/{groups_n}: "
             f"{len(frame):,} rows, {treated:,} treated.",
             flush=True,
         )
@@ -145,9 +148,15 @@ def prepare(args: argparse.Namespace) -> int:
         "matching_pool_rows": int(row_count),
         "matching_pool_treated": int(matching_pool["treatment_binary"].sum()),
         "matching_pool_controls": int(row_count - matching_pool["treatment_binary"].sum()),
-        "groups_n": GROUPS_N,
+        "groups_n": groups_n,
+        "target_group_fraction_of_full_cohort": (
+            row_count / (row_count + int(source_manifest["reference_counts"]["rows"])) / groups_n
+        ),
         "seed": int(args.seed),
-        "grouping": "25 disjoint groups, stratified by treatment_binary and birth_year; rows shuffled and assigned round-robin within strata.",
+        "grouping": (
+            f"{groups_n} disjoint groups, stratified by treatment_binary and birth_year; "
+            "rows shuffled and assigned round-robin within strata."
+        ),
         "group_counts": group_counts,
         "fixed_methods": methods,
         "llm_weight_sets": weight_sets,
@@ -155,7 +164,7 @@ def prepare(args: argparse.Namespace) -> int:
         "aipw_reference_note": "The reference is the unchanged estimate from the disjoint 95% source partition; it is an estimated benchmark, not known causal truth.",
     })
     print(
-        f"Prepared {GROUPS_N} disjoint groups from {row_count:,} rows; "
+        f"Prepared {groups_n} disjoint groups from {row_count:,} rows; "
         f"reference AIPW remains {source_manifest['reference_aipw_att_g']:.3f} g.",
         flush=True,
     )
@@ -167,10 +176,11 @@ def score(args: argparse.Namespace) -> int:
     root = args.prepared_dir.resolve()
     output = args.output_dir.resolve()
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("status") != "prepared" or manifest.get("groups_n") != GROUPS_N:
-        raise ValueError("Prepared directory is not a complete 25-group run.")
-    if not 1 <= args.group_index <= GROUPS_N:
-        raise ValueError(f"--group-index must be between 1 and {GROUPS_N}.")
+    groups_n = int(manifest.get("groups_n", 0))
+    if manifest.get("status") != "prepared" or groups_n < 2:
+        raise ValueError("Prepared directory does not contain a valid grouped run.")
+    if not 1 <= args.group_index <= groups_n:
+        raise ValueError(f"--group-index must be between 1 and {groups_n}.")
     with (root / "fixed_weight_sets.json").open("r", encoding="utf-8") as stream:
         weight_sets = json.load(stream)
     group_path = root / "groups" / f"group_{args.group_index:02d}.pkl"
@@ -183,13 +193,15 @@ def score(args: argparse.Namespace) -> int:
     prepared = prepare_split(frame, weight_sets)
     methods = list(manifest["fixed_methods"])
     reference_att = float(manifest["source_reference_aipw_att_g"])
+    group_fraction = float(manifest["target_group_fraction_of_full_cohort"])
+    group_pct = group_fraction * 100
     rows = [
         evaluate_method(
             prepared,
             method,
             reference_att,
             args.group_index,
-            "fixed_0.2pct_group",
+            f"fixed_{group_pct:.4g}pct_group",
         )
         for method in methods
     ]
@@ -199,7 +211,7 @@ def score(args: argparse.Namespace) -> int:
     write_rows(temporary, rows)
     temporary.replace(result_path)
     print(
-        f"Scored group {args.group_index}/{GROUPS_N}: {len(frame):,} rows, "
+        f"Scored group {args.group_index}/{groups_n}: {len(frame):,} rows, "
         f"{int(frame['treatment_binary'].sum()):,} treated; {len(methods)} fixed methods.",
         flush=True,
     )
@@ -212,15 +224,16 @@ def merge(args: argparse.Namespace) -> int:
     result_dir = args.results_dir.resolve()
     output = args.output_dir.resolve()
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-    if manifest.get("status") != "prepared" or manifest.get("groups_n") != GROUPS_N:
-        raise ValueError("Prepared directory is not a complete 25-group run.")
+    groups_n = int(manifest.get("groups_n", 0))
+    if manifest.get("status") != "prepared" or groups_n < 2:
+        raise ValueError("Prepared directory does not contain a valid grouped run.")
     if output.exists():
         raise FileExistsError(f"Summary output directory already exists: {output}")
 
     methods = list(manifest["fixed_methods"])
     rows: list[dict[str, Any]] = []
     missing = []
-    for group_index in range(1, GROUPS_N + 1):
+    for group_index in range(1, groups_n + 1):
         path = result_dir / f"group_{group_index:02d}.csv"
         if not path.is_file():
             missing.append(group_index)
@@ -236,8 +249,8 @@ def merge(args: argparse.Namespace) -> int:
     summaries = []
     for method in methods:
         method_rows = [row for row in rows if row["method"] == method]
-        if len(method_rows) != GROUPS_N:
-            raise RuntimeError(f"Method {method} has {len(method_rows)} rows, expected {GROUPS_N}.")
+        if len(method_rows) != groups_n:
+            raise RuntimeError(f"Method {method} has {len(method_rows)} rows, expected {groups_n}.")
         errors = [float(row["error_vs_reference_aipw_g"]) for row in method_rows]
         abs_errors = [abs(error) for error in errors]
         treated_total = sum(int(row["treated_n"]) for row in method_rows)
@@ -246,7 +259,7 @@ def merge(args: argparse.Namespace) -> int:
         ) / treated_total
         summaries.append({
             "method": method,
-            "groups_n": GROUPS_N,
+            "groups_n": groups_n,
             "mean_matched_att_g": mean(float(row["matched_att_g"]) for row in method_rows),
             "treated_weighted_pooled_matched_att_g": pooled_att,
             "reference_aipw_att_g": float(manifest["source_reference_aipw_att_g"]),
@@ -268,15 +281,18 @@ def merge(args: argparse.Namespace) -> int:
         "source_prepared_signature": manifest["source_prepared_signature"],
         "results_dir": str(result_dir),
         "reference_aipw_att_g": float(manifest["source_reference_aipw_att_g"]),
-        "groups_n": GROUPS_N,
+        "groups_n": groups_n,
         "group_rows": manifest["group_counts"],
         "fixed_methods": methods,
-        "matching_design": "25 disjoint groups from the existing 5% pool; each method matches only within its group.",
+        "matching_design": (
+            f"{groups_n} disjoint groups from the existing matching pool; "
+            "each method matches only within its group."
+        ),
         "rmse_definition": "Square root of the mean squared group-level matched ATT errors versus the shared 95% AIPW reference.",
         "independence_note": "The groups are disjoint partitions of one fixed 5% sample and share one AIPW reference; they are not 25 independent draws from the full population.",
     })
     print(f"AIPW reference: {manifest['source_reference_aipw_att_g']:.3f} g", flush=True)
-    print("METHOD | 25-GROUP RMSE (g) | MEAN ABS GAP (g) | MEAN MAX SMD", flush=True)
+    print(f"METHOD | {groups_n}-GROUP RMSE (g) | MEAN ABS GAP (g) | MEAN MAX SMD", flush=True)
     for row in sorted(summaries, key=lambda item: item["rmse_across_group_errors_g"]):
         print(
             f"{row['method']} | {row['rmse_across_group_errors_g']:.3f} | "
@@ -294,6 +310,7 @@ def main() -> int:
     prepare_parser = subparsers.add_parser("prepare", help="repartition the matching pool")
     prepare_parser.add_argument("--source-prepared-dir", type=Path, required=True)
     prepare_parser.add_argument("--output-dir", type=Path, required=True)
+    prepare_parser.add_argument("--groups", type=int, default=DEFAULT_GROUPS_N)
     prepare_parser.add_argument("--seed", type=int, default=20261206)
     prepare_parser.add_argument("--llm-weights", action="append", default=[], metavar="LABEL=JSON_PATH")
     prepare_parser.set_defaults(func=prepare)
@@ -304,7 +321,7 @@ def main() -> int:
     score_parser.add_argument("--output-dir", type=Path, required=True)
     score_parser.set_defaults(func=score)
 
-    merge_parser = subparsers.add_parser("merge", help="summarize the 25 scored groups")
+    merge_parser = subparsers.add_parser("merge", help="summarize all scored groups")
     merge_parser.add_argument("--prepared-dir", type=Path, required=True)
     merge_parser.add_argument("--results-dir", type=Path, required=True)
     merge_parser.add_argument("--output-dir", type=Path, required=True)
