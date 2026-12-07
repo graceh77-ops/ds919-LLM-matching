@@ -1,0 +1,92 @@
+Assign matching-priority weights from 0 to 10 for the ACIC 2016 benchmark.
+Prioritize established evidence or a strong substantive rationale. Avoid
+speculation, and do not infer empirical relationships from the ACIC data.
+
+Treatment is `z`, a binary assignment. The observed outcome is `y`, equal to
+`y1` for treated units and `y0` for controls. Treatment and outcome mechanisms
+vary across simulation settings and are not disclosed. The primary target is
+the sample average treatment effect on the treated (SATT). The weights are one
+benchmark-wide prior, not setting-specific causal findings.
+
+The 58 fields are de-identified CPP variables. The supplied labels are
+provisional because there is no complete field-by-field crosswalk. Do not
+invent field meanings, code labels, citations, or causal roles. If the
+description is uncertain, use a conservative score. Predictive importance for
+the outcome alone is not sufficient evidence of confounding importance.
+
+Also assign a weight to `PROPENSITY_SCORE`, the estimated probability of
+treatment from a logistic model fit using `z` and the 58 covariates separately
+within each replication. It is a derived matching coordinate, not a source
+covariate. Score its utility as a distance coordinate; do not call it a
+confounder or infer that it is correctly specified.
+
+Apply the same evidence standard and score direction to all entries. Zero
+means no defensible priority; 10 means strongest relative priority. Scores
+need not sum to a fixed total.
+
+Return only one JSON object with exactly the keys `x_1` through `x_58` plus
+`PROPENSITY_SCORE`, each an integer from 0 to 10. No prose, citations,
+markdown fences, or extra keys.
+
+**ACIC source fields and descriptions:**
+
+- `x_1` (Numeric): Mother's age
+- `x_2` (Categorical, A-F): Mother's marital status; category labels are not supplied
+- `x_3` (Numeric): Mother's cigarettes smoked per day
+- `x_4` (Numeric): Mother's years of smoking
+- `x_5` (Numeric): Mother's height
+- `x_6` (Numeric): Mother's weight before the pregnancy
+- `x_7` (Numeric): Count of mother's cardiovascular conditions
+- `x_8` (Numeric): Count of mother's pulmonary conditions
+- `x_9` (Numeric): Count of mother's hematological conditions
+- `x_10` (Numeric): Count of mother's endocrine conditions
+- `x_11` (Numeric): Count of mother's venereal conditions
+- `x_12` (Numeric): Count of mother's urinary conditions
+- `x_13` (Numeric): Count of mother's gynecological conditions
+- `x_14` (Numeric): Count of mother's neurological conditions
+- `x_15` (Numeric): Count of mother's obstetric complications
+- `x_16` (Numeric): Count of mother's infectious diseases
+- `x_17` (Binary, 0/1): Mother's work-status indicator; code meanings are not supplied
+- `x_18` (Numeric): Mother's years of education
+- `x_19` (Numeric): Family income
+- `x_20` (Numeric): Housing density
+- `x_21` (Categorical, A-P): Mother's birthplace; category labels are not supplied
+- `x_22` (Binary, 0/1): Consanguinity indicator; code meanings are not supplied
+- `x_23` (Numeric): Socioeconomic measure; detailed definition is not supplied
+- `x_24` (Categorical, A-E): Mother's race; category labels are not supplied
+- `x_25` (Numeric): Mother's age at menarche
+- `x_26` (Numeric): Mother's diastolic blood pressure
+- `x_27` (Numeric): Mother's own birth weight
+- `x_28` (Numeric): Father's age
+- `x_29` (Numeric): Father's years of education
+- `x_30` (Numeric): Number of premature births; exact coding is not supplied
+- `x_31` (Numeric): Number of abortions
+- `x_32` (Numeric): Number of prior pregnancies
+- `x_33` (Numeric): Number of stillbirths
+- `x_34` (Numeric): Child's Bayley mental score
+- `x_35` (Numeric): Child's Bayley motor score
+- `x_36` (Numeric): Placental weight
+- `x_37` (Numeric): Umbilical cord length
+- `x_38` (Binary, 0/1): Child's sex; code meanings are not supplied
+- `x_39` (Numeric): Child's total APGAR score at one minute
+- `x_40` (Numeric): Child's total APGAR score at five minutes
+- `x_41` (Numeric): Days of bottle feeding
+- `x_42` (Numeric): Days of breastfeeding
+- `x_43` (Numeric): Child's bilirubin measure
+- `x_44` (Numeric): Child's hematocrit measure
+- `x_45` (Numeric): Child's hemoglobin measure
+- `x_46` (Numeric): Count of child's neurological abnormalities
+- `x_47` (Numeric): Count of child's central nervous system conditions
+- `x_48` (Numeric): Count of child's musculoskeletal conditions
+- `x_49` (Numeric): Count of child's respiratory abnormalities
+- `x_50` (Numeric): Count of child's cardiovascular abnormalities
+- `x_51` (Binary, 0/1): Child liver-abnormality field; stored as 0/1 in this file
+- `x_52` (Numeric): Count of child's hematological conditions
+- `x_53` (Numeric): Count of child's infections
+- `x_54` (Binary, 0/1): Child syndrome field; stored as 0/1 in this file
+- `x_55` (Numeric): Count of child's endocrine disorders
+- `x_56` (Numeric): Count of procedures involving the child
+- `x_57` (Numeric): Child's head size at one year
+- `x_58` (Numeric): Gestational/delivery measure; exact unit is not supplied
+
+Return only the JSON object in the required schema.

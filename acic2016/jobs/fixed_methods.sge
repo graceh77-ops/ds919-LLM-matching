@@ -1,0 +1,19 @@
+#!/bin/bash -l
+# Submit from acic2016: qsub -t 1-77 -tc 8 jobs/fixed_methods.sge [options]
+#$ -N acic_fixed_methods
+#$ -cwd
+#$ -V
+#$ -pe omp 1
+#$ -l h_rt=120:00:00
+#$ -l mem_per_core=8G
+#$ -o logs/fixed_methods.$JOB_ID.$TASK_ID.out
+#$ -e logs/fixed_methods.$JOB_ID.$TASK_ID.err
+
+set -euo pipefail
+module load python3/3.13.8
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+python src/run_fixed_methods_setting.py \
+  --setting "$SGE_TASK_ID" \
+  "$@"

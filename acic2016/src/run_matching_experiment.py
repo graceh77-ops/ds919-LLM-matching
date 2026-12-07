@@ -347,6 +347,145 @@ def run_replication(
     return method_results, references, data.feature_map
 
 
+def run_replication_fixed_comparison(
+    setting: int,
+    replication: str,
+    data_dir: Path,
+    llm_weight_sets: Mapping[str, Mapping[str, float]],
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Evaluate fixed baselines and named LLM vectors, with and without PS."""
+    data = load_replication(setting, replication, data_dir)
+    features = data.encoded_covariates.to_numpy(dtype=float)
+    treatment = data.treatment.to_numpy(dtype=int)
+    observed = data.observed_outcome.to_numpy(dtype=float)
+    source_fields = list(data.covariates.columns)
+    expected_keys = set(source_fields) | {"PROPENSITY_SCORE"}
+    if not llm_weight_sets:
+        raise ValueError("At least one named LLM weight set is required")
+    safe_labels = [re.sub(r"[^A-Za-z0-9_]+", "_", label).strip("_").lower() for label in llm_weight_sets]
+    if len(set(safe_labels)) != len(safe_labels):
+        raise ValueError("LLM labels must remain unique after method-name conversion")
+
+    logits = _propensity_logits(features, treatment)
+    propensity = expit(logits)
+    augmented_features = np.column_stack([features, propensity])
+    methods: list[tuple[str, np.ndarray, dict[str, float] | None]] = [
+        ("identity_generalized_mahalanobis", _mahalanobis_coordinates(features), None),
+        ("propensity_score_logit", logits[:, None], None),
+    ]
+    pca_cov, pca_cov_n, pca_cov_variance = _pca_coordinates(features)
+    methods.append((
+        "pca_mahalanobis", pca_cov,
+        {"pca_components_n": float(pca_cov_n), "pca_cumulative_variance": pca_cov_variance},
+    ))
+    methods.append((
+        "identity_ps_augmented_generalized_mahalanobis",
+        _mahalanobis_coordinates(augmented_features),
+        {"propensity_score_mean": float(propensity.mean()),
+         "propensity_score_sd": float(propensity.std(ddof=0))},
+    ))
+    pca_aug, pca_aug_n, pca_aug_variance = _pca_coordinates(augmented_features)
+    methods.append((
+        "pca_ps_augmented_mahalanobis", pca_aug,
+        {"pca_components_n": float(pca_aug_n),
+         "pca_cumulative_variance": pca_aug_variance,
+         "propensity_score_mean": float(propensity.mean()),
+         "propensity_score_sd": float(propensity.std(ddof=0))},
+    ))
+
+    by_source = data.feature_map.set_index("encoded_column")["source_field"]
+    for label, weights in llm_weight_sets.items():
+        if set(weights) != expected_keys:
+            raise ValueError(
+                f"Weight set {label!r} must contain x_1 through x_58 and PROPENSITY_SCORE"
+            )
+        numeric = {key: float(value) for key, value in weights.items()}
+        if not np.isfinite(list(numeric.values())).all() or any(
+            value < 0 or value > 10 for value in numeric.values()
+        ):
+            raise ValueError(f"Weight set {label!r} must contain finite scores from 0 to 10")
+        raw_column_weights = np.asarray(
+            [numeric[str(by_source[column])] for column in data.encoded_covariates.columns],
+            dtype=float,
+        )
+        scale = float(raw_column_weights.mean())
+        if scale <= 0:
+            raise ValueError(f"Weight set {label!r} assigns zero weight to every covariate")
+        covariate_weights = raw_column_weights / scale
+        safe_label = re.sub(r"[^A-Za-z0-9_]+", "_", label).strip("_").lower()
+        methods.append((
+            f"llm_{safe_label}_generalized_mahalanobis",
+            _mahalanobis_coordinates(features, covariate_weights),
+            {"llm_covariate_weight_mean": float(np.mean([numeric[f"x_{i}"] for i in range(1, 59)]))},
+        ))
+        augmented_weights = np.concatenate([
+            raw_column_weights / scale,
+            np.asarray([numeric["PROPENSITY_SCORE"] / scale], dtype=float),
+        ])
+        methods.append((
+            f"llm_{safe_label}_ps_augmented_generalized_mahalanobis",
+            _mahalanobis_coordinates(augmented_features, augmented_weights),
+            {"llm_propensity_score_weight": numeric["PROPENSITY_SCORE"],
+             "propensity_score_mean": float(propensity.mean()),
+             "propensity_score_sd": float(propensity.std(ddof=0))},
+        ))
+
+    rows = [
+        _evaluate_method(
+            method, coordinates, treatment, observed, data.realized_satt,
+            data.expected_satt, data.covariates, extra,
+        )
+        for method, coordinates, extra in methods
+    ]
+    method_results = pd.DataFrame(rows)
+    method_results.insert(0, "replication", data.replication_file)
+    method_results.insert(0, "setting", data.setting)
+    references = pd.DataFrame([{
+        "setting": data.setting,
+        "replication": data.replication_file,
+        "n": len(treatment),
+        "treated_n": int(treatment.sum()),
+        "realized_satt": data.realized_satt,
+        "expected_satt": data.expected_satt,
+    }])
+    return method_results, references, data.feature_map
+
+
+def read_named_ps_weights(specifications: list[str]) -> tuple[dict[str, dict[str, float]], dict[str, str]]:
+    """Read LABEL=JSON_PATH files containing 58 source scores and a PS score."""
+    expected = {f"x_{i}" for i in range(1, 59)} | {"PROPENSITY_SCORE"}
+    weights_by_label: dict[str, dict[str, float]] = {}
+    paths: dict[str, str] = {}
+    for specification in specifications:
+        if "=" not in specification:
+            raise ValueError("Each --llm-weights value must be LABEL=JSON_PATH")
+        label, path_text = specification.split("=", 1)
+        label = label.strip()
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", label):
+            raise ValueError(f"Invalid LLM weight label: {label!r}")
+        if label in weights_by_label:
+            raise ValueError(f"Duplicate LLM weight label: {label}")
+        path = Path(path_text).expanduser().resolve()
+        values = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(values, dict) or set(values) != expected:
+            raise ValueError(f"{path}: expected x_1 through x_58 plus PROPENSITY_SCORE")
+        parsed = {key: float(value) for key, value in values.items()}
+        if not np.isfinite(list(parsed.values())).all() or any(
+            value < 0 or value > 10 for value in parsed.values()
+        ):
+            raise ValueError(f"{path}: all weights must be finite values from 0 to 10")
+        if not any(parsed[f"x_{i}"] for i in range(1, 59)):
+            raise ValueError(f"{path}: at least one source-covariate weight must be positive")
+        weights_by_label[label] = parsed
+        paths[label] = str(path)
+    if not weights_by_label:
+        raise ValueError("Provide all three weight sets with --llm-weights LABEL=JSON_PATH")
+    safe_labels = [re.sub(r"[^A-Za-z0-9_]+", "_", label).strip("_").lower() for label in weights_by_label]
+    if len(set(safe_labels)) != len(safe_labels):
+        raise ValueError("Weight labels must remain unique after method-name conversion")
+    return weights_by_label, paths
+
+
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--setting", type=int, required=True, help="Setting, 1-77")

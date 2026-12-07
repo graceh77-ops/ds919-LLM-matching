@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "label": "prior_judgment",
+  "schema": "59-direct-weights-0-to-10",
+  "provider": "DeepSeek",
+  "requested_model": "deepseek-flash",
+  "returned_model": "deepseek-flash",
+  "prompt_path": "C:\\Users\\grace\\Desktop\\LLM_Matching\\ds919-LLM-matching\\acic2016\\docs\\llm_matching\\weight_prompt_prior_judgment_ps.md",
+  "prompt_sha256": "c3fa8941ff79e03193ee2ead3c4a3925d55f2013d6501e0c039ee83adc4d83ad",
+  "timestamp_utc": "2026-12-07T06:35:21.087594+00:00",
+  "temperature": 0,
+  "thinking": "disabled",
+  "response_format": "json_object",
+  "usage": {
+    "prompt_tokens": 1487,
+    "completion_tokens": 475,
+    "total_tokens": 1962,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 1487
+  }
+}
