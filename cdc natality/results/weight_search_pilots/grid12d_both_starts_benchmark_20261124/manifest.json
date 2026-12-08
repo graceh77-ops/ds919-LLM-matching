@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "status": "prepared",
+  "input": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/data/processed/pooled_2016_2024/analysis_cohort_singletons.csv",
+  "input_size_bytes": 4351176683,
+  "weights_json": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/results/ps_augmented_matching/deepseek_api/20261102T060435Z/weights.json",
+  "weights_sha256": "c1ea4e65e5c1619dc61c040542c0e806a9968089dc18cd6e141cd84880977083",
+  "starting_weights": {
+    "MAGER": 7.0,
+    "MRACEHISP": 6.0,
+    "MEDUC": 7.0,
+    "CIG0_R": 9.0,
+    "PRIORLIVE": 6.0,
+    "PRIORDEAD": 3.0,
+    "BMI_R": 6.0,
+    "RF_PDIAB": 4.0,
+    "RF_PHYPE": 4.0,
+    "SEX": 1.0,
+    "birth_year": 5.0,
+    "PROPENSITY_SCORE": 10.0
+  },
+  "pilot_rows": 30000,
+  "seed": 919,
+  "split_fractions": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "split_counts": {
+    "train": {
+      "rows": 18001,
+      "treated": 899,
+      "controls": 17102
+    },
+    "validation": {
+      "rows": 6000,
+      "treated": 300,
+      "controls": 5700
+    },
+    "test": {
+      "rows": 5999,
+      "treated": 299,
+      "controls": 5700
+    }
+  },
+  "grid_fields": [
+    "MAGER",
+    "MRACEHISP",
+    "MEDUC",
+    "CIG0_R",
+    "PRIORLIVE",
+    "PRIORDEAD",
+    "BMI_R",
+    "RF_PDIAB",
+    "RF_PHYPE",
+    "SEX",
+    "birth_year",
+    "PROPENSITY_SCORE"
+  ],
+  "multipliers": [
+    0.1,
+    0.5,
+    1.0,
+    2.0,
+    10.0
+  ],
+  "starts": [
+    "identity",
+    "llm"
+  ],
+  "grid_combinations_per_start": 244140625,
+  "total_candidate_weight_vectors": 488281250,
+  "propensity_score_in_weight_vector": true,
+  "prepared_signature": "24b074b2fd80f6e93637b3fd10fee63940935e22e35e1fe44bea64eb32720854",
+  "prepared_at_utc": "2026-11-24T23:18:51.539860+00:00",
+  "prepared_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/results/weight_search_pilots/grid12d_both_starts_benchmark_20261124"
+}

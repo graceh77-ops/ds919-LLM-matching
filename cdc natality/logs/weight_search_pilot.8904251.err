@@ -1,0 +1,10 @@
+usage: run_weight_search_pilot.py [-h] [--input INPUT]
+                                  [--weights-json WEIGHTS_JSON]
+                                  [--pilot-rows PILOT_ROWS] [--seed SEED]
+                                  [--multipliers MULTIPLIERS [MULTIPLIERS ...]]
+                                  [--max-sweeps MAX_SWEEPS]
+                                  [--workers WORKERS]
+                                  [--algorithms {both,coordinate,grid}]
+                                  [--grid-fields GRID_FIELDS [GRID_FIELDS ...]]
+                                  [--output-dir OUTPUT_DIR]
+run_weight_search_pilot.py: error: Input cohort not found: /projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/data/processed/pooled_2016_2024/analysis_cohort_singletons.csv

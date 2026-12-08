@@ -11,3 +11,5 @@ data/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+/acic2016/results/fixed_methods_20261207_retry/complete_information.csv

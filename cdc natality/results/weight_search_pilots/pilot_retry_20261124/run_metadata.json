@@ -1,0 +1,86 @@
+{
+  "status": "completed",
+  "pilot_only": true,
+  "purpose": "timing_and_code_check_not_study_inference",
+  "input": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/data/processed/pooled_2016_2024/analysis_cohort_singletons.csv",
+  "weights_json": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/results/ps_augmented_matching/deepseek_api/20261102T060435Z/weights.json",
+  "pilot_rows": 30000,
+  "seed": 919,
+  "split_fractions": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "split_counts": {
+    "train": {
+      "rows": 18001,
+      "treated": 899,
+      "controls": 17102
+    },
+    "validation": {
+      "rows": 6000,
+      "treated": 300,
+      "controls": 5700
+    },
+    "test": {
+      "rows": 5999,
+      "treated": 299,
+      "controls": 5700
+    }
+  },
+  "weight_dimensions": [
+    "MAGER",
+    "MRACEHISP",
+    "MEDUC",
+    "CIG0_R",
+    "PRIORLIVE",
+    "PRIORDEAD",
+    "BMI_R",
+    "RF_PDIAB",
+    "RF_PHYPE",
+    "SEX",
+    "birth_year",
+    "PROPENSITY_SCORE"
+  ],
+  "weight_dimension_count": 12,
+  "propensity_score_in_weight_vector": true,
+  "coordinate_search_fields": [
+    "MAGER",
+    "MRACEHISP",
+    "MEDUC",
+    "CIG0_R",
+    "PRIORLIVE",
+    "PRIORDEAD",
+    "BMI_R",
+    "RF_PDIAB",
+    "RF_PHYPE",
+    "SEX",
+    "birth_year",
+    "PROPENSITY_SCORE"
+  ],
+  "coordinate_starts": [
+    "identity",
+    "llm"
+  ],
+  "grid_fields": [
+    "CIG0_R",
+    "MAGER",
+    "PROPENSITY_SCORE"
+  ],
+  "grid_candidate_count_per_start": 125,
+  "grid_start": "llm",
+  "multipliers": [
+    0.1,
+    0.5,
+    1.0,
+    2.0,
+    10.0
+  ],
+  "maximum_sweeps": 1,
+  "workers": 4,
+  "candidate_objective": "absolute difference between matched ATT and split-specific AIPW ATT",
+  "aipw_interpretation": "estimated reference, not known causal ground truth",
+  "matching": "1:1 nearest neighbor with replacement; no caliper",
+  "elapsed_seconds": 229.7427077110042,
+  "output_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/results/weight_search_pilots/pilot_retry_20261124"
+}

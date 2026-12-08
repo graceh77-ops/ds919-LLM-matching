@@ -1,0 +1,51 @@
+Sampling 30,000 rows from /projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/data/processed/pooled_2016_2024/analysis_cohort_singletons.csv.
+Split sizes: train=18,001, validation=6,000, test=5,999
+Reference propensity optimization iteration 1.
+Reference propensity optimization iteration 5.
+Reference propensity optimization iteration 10.
+Reference propensity optimization iteration 15.
+Reference propensity optimization iteration 20.
+Reference propensity optimization iteration 25.
+Reference propensity optimization iteration 30.
+Reference propensity optimization iteration 35.
+Reference propensity optimization iteration 1.
+Reference propensity optimization iteration 5.
+Reference propensity optimization iteration 10.
+Reference propensity optimization iteration 15.
+Reference propensity optimization iteration 20.
+Reference propensity optimization iteration 25.
+Reference propensity optimization iteration 30.
+Reference propensity optimization iteration 1.
+Reference propensity optimization iteration 5.
+Reference propensity optimization iteration 10.
+Reference propensity optimization iteration 15.
+Reference propensity optimization iteration 20.
+Reference propensity optimization iteration 25.
+Reference propensity optimization iteration 30.
+Reference propensity optimization iteration 35.
+Reference propensity optimization iteration 40.
+Reference propensity optimization iteration 45.
+coordinate identity: sweep 1, MAGER; training AIPW gap=38.8680 g
+coordinate identity: sweep 1, MRACEHISP; training AIPW gap=37.1884 g
+coordinate identity: sweep 1, MEDUC; training AIPW gap=29.6500 g
+coordinate identity: sweep 1, CIG0_R; training AIPW gap=29.6500 g
+coordinate identity: sweep 1, PRIORLIVE; training AIPW gap=27.8202 g
+coordinate identity: sweep 1, PRIORDEAD; training AIPW gap=25.6889 g
+coordinate identity: sweep 1, BMI_R; training AIPW gap=25.6889 g
+coordinate identity: sweep 1, RF_PDIAB; training AIPW gap=25.6811 g
+coordinate identity: sweep 1, RF_PHYPE; training AIPW gap=23.9759 g
+coordinate identity: sweep 1, SEX; training AIPW gap=18.1939 g
+coordinate identity: sweep 1, birth_year; training AIPW gap=18.1939 g
+coordinate identity: sweep 1, PROPENSITY_SCORE; training AIPW gap=18.1939 g
+coordinate llm: sweep 1, MAGER; training AIPW gap=63.2684 g
+coordinate llm: sweep 1, MRACEHISP; training AIPW gap=50.4831 g
+coordinate llm: sweep 1, MEDUC; training AIPW gap=40.9848 g
+coordinate llm: sweep 1, CIG0_R; training AIPW gap=22.5921 g
+coordinate llm: sweep 1, PRIORLIVE; training AIPW gap=22.5921 g
+coordinate llm: sweep 1, PRIORDEAD; training AIPW gap=20.5932 g
+coordinate llm: sweep 1, BMI_R; training AIPW gap=20.5932 g
+coordinate llm: sweep 1, RF_PDIAB; training AIPW gap=17.0515 g
+coordinate llm: sweep 1, RF_PHYPE; training AIPW gap=11.8057 g
+coordinate llm: sweep 1, SEX; training AIPW gap=11.8057 g
+coordinate llm: sweep 1, birth_year; training AIPW gap=11.8057 g
+coordinate llm: sweep 1, PROPENSITY_SCORE; training AIPW gap=3.7212 g

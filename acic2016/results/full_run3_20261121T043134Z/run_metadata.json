@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "started_at_utc": "2026-11-21T04:31:34.849045+00:00",
+  "expected_replications": 100,
+  "completed_before_run": 0,
+  "weights_path": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/llm_weights/deepseek_api/20261026T234904Z/weights.json",
+  "weights_sha256": "6561bc0c26e20747c76a680ead153618e5f6ea95d38156bf4b086e676e189b1a",
+  "ps_augmented_weights_path": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/llm_weights/deepseek_api/ps_augmented/prior_judgment/20261121T024414Z/weights.json",
+  "ps_augmented_weights_sha256": "307ea8fda1ea8f53be4445ff04d986160d0985c2fd512e55fe33fe6785bad54b",
+  "ps_augmented_evidence_weights_path": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/llm_weights/deepseek_api/ps_augmented/evidence_focused/20261121T024431Z/weights.json",
+  "ps_augmented_evidence_weights_sha256": "ec9a759a5d9d451c33b7aa240bc36f4781cb163876b4961b8e488870341c316d",
+  "data_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016_weight_search/data/raw/full_data",
+  "settings": [
+    1
+  ],
+  "settings_n": 1,
+  "replications_per_setting": 100,
+  "methods": [
+    "identity_generalized_mahalanobis",
+    "identity_ps_augmented_generalized_mahalanobis",
+    "llm_weighted_generalized_mahalanobis",
+    "llm_weighted_ps_augmented_evidence_focused_generalized_mahalanobis",
+    "llm_weighted_ps_augmented_prior_judgment_generalized_mahalanobis",
+    "pca_mahalanobis",
+    "pca_ps_augmented_mahalanobis",
+    "propensity_score_logit"
+  ],
+  "pooled_setting_summary": "Within each setting, replication-specific matched ATTs and SATT references are averaged with treated-count weights. Matches are formed within replications; no cross-replication matches are made.",
+  "finished_at_utc": "2026-11-21T04:35:48.256993+00:00",
+  "successful_replications_total": 100,
+  "successful_replications_this_run": 100,
+  "failure_rows": 0,
+  "elapsed_seconds_this_run": 253.40795731300022
+}

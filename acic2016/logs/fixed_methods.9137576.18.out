@@ -1,0 +1,11 @@
+Setting 18: scanned 10/100; completed 10/100; failures 0; elapsed 45.8s
+Setting 18: scanned 20/100; completed 20/100; failures 0; elapsed 91.4s
+Setting 18: scanned 30/100; completed 30/100; failures 0; elapsed 136.7s
+Setting 18: scanned 40/100; completed 40/100; failures 0; elapsed 182.6s
+Setting 18: scanned 50/100; completed 50/100; failures 0; elapsed 227.4s
+Setting 18: scanned 60/100; completed 60/100; failures 0; elapsed 274.9s
+Setting 18: scanned 70/100; completed 70/100; failures 0; elapsed 327.8s
+Setting 18: scanned 80/100; completed 80/100; failures 0; elapsed 376.6s
+Setting 18: scanned 90/100; completed 90/100; failures 0; elapsed 421.5s
+Setting 18: scanned 100/100; completed 100/100; failures 0; elapsed 466.5s
+Setting 18 status: complete; output: /projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/fixed_methods_20261207_retry/setting_18

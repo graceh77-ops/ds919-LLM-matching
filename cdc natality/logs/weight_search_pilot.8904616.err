@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/src/run_weight_search_pilot.py", line 599, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/src/run_weight_search_pilot.py", line 509, in main
+    selected_grid, grid_rows = _grid_search(
+                               ~~~~~~~~~~~~^
+        llm_weights,
+        ^^^^^^^^^^^^
+    ...<4 lines>...
+        args.workers,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/src/run_weight_search_pilot.py", line 356, in _grid_search
+    return dict(selected["weights"]), rows
+           ~~~~^^^^^^^^^^^^^^^^^^^^^
+ValueError: dictionary update sequence element #0 has length 1; 2 is required

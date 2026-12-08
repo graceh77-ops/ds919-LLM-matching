@@ -1,0 +1,113 @@
+{
+  "status": "completed",
+  "signature": {
+    "prepared_signature": "24b074b2fd80f6e93637b3fd10fee63940935e22e35e1fe44bea64eb32720854",
+    "prefix_dimensions": 10,
+    "shard_index": 0,
+    "candidate_count": 25,
+    "starts": [
+      "identity",
+      "llm"
+    ]
+  },
+  "shard_count": 9765625,
+  "candidate_count": 25,
+  "completed_candidate_count": 25,
+  "prefix_multipliers": {
+    "MAGER": 0.1,
+    "MRACEHISP": 0.1,
+    "MEDUC": 0.1,
+    "CIG0_R": 0.1,
+    "PRIORLIVE": 0.1,
+    "PRIORDEAD": 0.1,
+    "BMI_R": 0.1,
+    "RF_PDIAB": 0.1,
+    "RF_PHYPE": 0.1,
+    "SEX": 0.1
+  },
+  "best_by_start": {
+    "identity": {
+      "start": "identity",
+      "candidate_index": 8,
+      "multipliers": {
+        "MAGER": 0.1,
+        "MRACEHISP": 0.1,
+        "MEDUC": 0.1,
+        "CIG0_R": 0.1,
+        "PRIORLIVE": 0.1,
+        "PRIORDEAD": 0.1,
+        "BMI_R": 0.1,
+        "RF_PDIAB": 0.1,
+        "RF_PHYPE": 0.1,
+        "SEX": 0.1,
+        "birth_year": 0.5,
+        "PROPENSITY_SCORE": 2.0
+      },
+      "weights": {
+        "MAGER": 0.1,
+        "MRACEHISP": 0.1,
+        "MEDUC": 0.1,
+        "CIG0_R": 0.1,
+        "PRIORLIVE": 0.1,
+        "PRIORDEAD": 0.1,
+        "BMI_R": 0.1,
+        "RF_PDIAB": 0.1,
+        "RF_PHYPE": 0.1,
+        "SEX": 0.1,
+        "birth_year": 0.5,
+        "PROPENSITY_SCORE": 2.0
+      },
+      "training_gap_g": 103.93918916724776,
+      "validation_gap_g": 34.18227833291883,
+      "training_evaluation_seconds": 0.07639673701487482,
+      "validation_evaluation_seconds": 0.011468842974863946
+    },
+    "llm": {
+      "start": "llm",
+      "candidate_index": 7,
+      "multipliers": {
+        "MAGER": 0.1,
+        "MRACEHISP": 0.1,
+        "MEDUC": 0.1,
+        "CIG0_R": 0.1,
+        "PRIORLIVE": 0.1,
+        "PRIORDEAD": 0.1,
+        "BMI_R": 0.1,
+        "RF_PDIAB": 0.1,
+        "RF_PHYPE": 0.1,
+        "SEX": 0.1,
+        "birth_year": 0.5,
+        "PROPENSITY_SCORE": 1.0
+      },
+      "weights": {
+        "MAGER": 0.7000000000000001,
+        "MRACEHISP": 0.6000000000000001,
+        "MEDUC": 0.7000000000000001,
+        "CIG0_R": 0.9,
+        "PRIORLIVE": 0.6000000000000001,
+        "PRIORDEAD": 0.30000000000000004,
+        "BMI_R": 0.6000000000000001,
+        "RF_PDIAB": 0.4,
+        "RF_PHYPE": 0.4,
+        "SEX": 0.1,
+        "birth_year": 2.5,
+        "PROPENSITY_SCORE": 10.0
+      },
+      "training_gap_g": 100.57100229294299,
+      "validation_gap_g": 31.965611666252187,
+      "training_evaluation_seconds": 0.07610205898527056,
+      "validation_evaluation_seconds": 0.010300938040018082
+    }
+  },
+  "elapsed_seconds_total": 1.6170390020124614,
+  "training_evaluation_seconds_sum_by_start": {
+    "identity": 3.230632144899573,
+    "llm": 2.4766972131328657
+  },
+  "validation_evaluation_seconds_sum_by_start": {
+    "identity": 0.35659963882062584,
+    "llm": 0.31484117108630016
+  },
+  "weight_vector_evaluations": 50,
+  "completed_at_utc": "2026-11-25T01:02:22Z"
+}

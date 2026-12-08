@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "setting": 17,
+  "expected_replications": 100,
+  "data_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016_weight_search/data/raw/full_data",
+  "run_root": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/fixed_methods_20261207_retry",
+  "llm_weights_path_by_label": {
+    "prior_judgment": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/llm_weights/fixed_method_comparison/prior_judgment/20261207T063521Z/weights.json",
+    "evidence_focused": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/llm_weights/fixed_method_comparison/evidence_focused/20261207T063601Z/weights.json",
+    "causal_assessment": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/llm_weights/fixed_method_comparison/causal_assessment/20261207T063636Z/weights.json"
+  },
+  "weight_sha256_by_label": {
+    "prior_judgment": "717bfcdbf26ea2c5d7143748cf8afa55bc4812a7039eca425a276c5e447fc18b",
+    "evidence_focused": "b7264247c755b99e61ba27934b6b3151c91ea45383acd27d4c64ac31f5febeac",
+    "causal_assessment": "8529e5e320293dc58f98b28075b598d7cd6b6a61899efe77e3322bda1d0e70ec"
+  },
+  "methods": [
+    "identity_generalized_mahalanobis",
+    "identity_ps_augmented_generalized_mahalanobis",
+    "llm_causal_assessment_generalized_mahalanobis",
+    "llm_causal_assessment_ps_augmented_generalized_mahalanobis",
+    "llm_evidence_focused_generalized_mahalanobis",
+    "llm_evidence_focused_ps_augmented_generalized_mahalanobis",
+    "llm_prior_judgment_generalized_mahalanobis",
+    "llm_prior_judgment_ps_augmented_generalized_mahalanobis",
+    "pca_mahalanobis",
+    "pca_ps_augmented_mahalanobis",
+    "propensity_score_logit"
+  ],
+  "target": "replication-specific realized SATT",
+  "successful_replications": 100,
+  "failure_rows": 0,
+  "finished_at_utc": "2026-12-07T07:38:28.699988+00:00",
+  "elapsed_seconds": 467.94431456000893
+}
