@@ -1,0 +1,11 @@
+Setting 77: scanned 10/100; completed 10/100; failures 0; elapsed 90.6s
+Setting 77: scanned 20/100; completed 20/100; failures 0; elapsed 180.4s
+Setting 77: scanned 30/100; completed 30/100; failures 0; elapsed 270.3s
+Setting 77: scanned 40/100; completed 40/100; failures 0; elapsed 360.9s
+Setting 77: scanned 50/100; completed 50/100; failures 0; elapsed 450.4s
+Setting 77: scanned 60/100; completed 60/100; failures 0; elapsed 540.9s
+Setting 77: scanned 70/100; completed 70/100; failures 0; elapsed 631.4s
+Setting 77: scanned 80/100; completed 80/100; failures 0; elapsed 722.3s
+Setting 77: scanned 90/100; completed 90/100; failures 0; elapsed 812.4s
+Setting 77: scanned 100/100; completed 100/100; failures 0; elapsed 902.0s
+Setting 77 status: complete; output: /projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/fixed_methods_20261207_retry/setting_77

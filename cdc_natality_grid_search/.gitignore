@@ -1,5 +1,29 @@
-results/*
-!results/.gitkeep
+# Track generated result outputs by default; the bulk-data exclusions are below.
+
+# Prepared matching datasets are large and stay on SCC.
+results/fixed_10x0p5_fresh_prepared_20261207/
+results/fixed_25x0p2_prepared_20261206/
+
+# Keep only summaries/metadata from the five-fold grid run; omit cached data and shards.
+results/grid_95_5_five_1pct_20261130/fold_1/
+results/grid_95_5_five_1pct_20261130/fold_2/
+results/grid_95_5_five_1pct_20261130/fold_3/
+results/grid_95_5_five_1pct_20261130/fold_4/
+results/grid_95_5_five_1pct_20261130/fold_5/
+results/grid_95_5_five_1pct_20261130/shards/
+results/grid_95_5_five_1pct_20261130/shard_winners.csv
+
+# Omit cached fold data from the fresh grid run.
+results/grid_95_5_fresh_20261206/fold_1/
+results/grid_95_5_fresh_20261206/fold_2/
+results/grid_95_5_fresh_20261206/fold_3/
+results/grid_95_5_fresh_20261206/fold_4/
+results/grid_95_5_fresh_20261206/fold_5/
+
+# Omit large pilot training/validation caches.
+results/grid_80_20_pilot_20261129/train.pkl
+results/grid_80_20_pilot_20261129/validation.pkl
+
 logs/*
 !logs/.gitkeep
 __pycache__/

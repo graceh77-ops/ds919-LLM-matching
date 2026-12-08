@@ -1,0 +1,28 @@
+{
+  "id": "2c33aafd-243c-44fa-b831-3ff9bef11f9c",
+  "object": "chat.completion",
+  "created": 1796089605,
+  "model": "deepseek-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"MAGER\": 6, \"MRACEHISP\": 7, \"MEDUC\": 6, \"CIG0_R\": 9, \"PRIORLIVE\": 6, \"PRIORDEAD\": 4, \"BMI_R\": 7, \"RF_PDIAB\": 5, \"RF_PHYPE\": 5, \"SEX\": 8, \"birth_year\": 5, \"PROPENSITY_SCORE\": 10}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 675,
+    "completion_tokens": 103,
+    "total_tokens": 778,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 675
+  },
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+}

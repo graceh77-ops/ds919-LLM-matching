@@ -45,3 +45,29 @@ single non-streaming JSON-mode request,
 temperature 0, thinking disabled, and a 512-token output limit. The default
 model is selected by the extraction script; check current provider settings
 before requesting another run.
+
+## Causal-assessment prompt variant
+
+The third CDC Natality prompt elicits structured causal-role assessments for
+the eleven source covariates and writes both `causal_assessments.json` and
+`weights.json`. The extraction script maps each 0-to-4 confounding-priority
+score linearly to the existing 0-to-10 score scale (`score * 2.5`). It separately
+asks the LLM to assess `PROPENSITY_SCORE` as a matching coordinate, then maps
+that 0-to-4 score to its own 0-to-10 weight. It is not assessed as a confounder
+because it is a derived coordinate rather than a source covariate. The full
+prompt, assessments, and mapping are recorded in each run.
+
+From the repository root, after setting `DEEPSEEK_API_KEY` as above:
+
+```powershell
+Set-Location "cdc natality"
+python src/get_deepseek_weights.py `
+  --prompt docs/ps_augmented_matching/weight_prompt_causal_assessment.md `
+  --output-root results/ps_augmented_matching/deepseek_api/causal_assessment `
+  --schema causal-assessment
+```
+
+The causal-assessment response has a larger JSON payload, so this schema uses a
+4,096-token output limit. Review `causal_assessments.json` before using the
+generated weights in matching. `weights.json` has the same twelve fields as the
+other PS-augmented weight vectors and can be supplied through `--weights-json`.

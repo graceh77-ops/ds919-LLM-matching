@@ -1,0 +1,31 @@
+Sampling 30,000 rows from /projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/data/processed/pooled_2016_2024/analysis_cohort_singletons.csv.
+Preparing train: 18,001 rows.
+Reference propensity optimization iteration 1.
+Reference propensity optimization iteration 5.
+Reference propensity optimization iteration 10.
+Reference propensity optimization iteration 15.
+Reference propensity optimization iteration 20.
+Reference propensity optimization iteration 25.
+Reference propensity optimization iteration 30.
+Reference propensity optimization iteration 35.
+Preparing validation: 6,000 rows.
+Reference propensity optimization iteration 1.
+Reference propensity optimization iteration 5.
+Reference propensity optimization iteration 10.
+Reference propensity optimization iteration 15.
+Reference propensity optimization iteration 20.
+Reference propensity optimization iteration 25.
+Reference propensity optimization iteration 30.
+Preparing test: 5,999 rows.
+Reference propensity optimization iteration 1.
+Reference propensity optimization iteration 5.
+Reference propensity optimization iteration 10.
+Reference propensity optimization iteration 15.
+Reference propensity optimization iteration 20.
+Reference propensity optimization iteration 25.
+Reference propensity optimization iteration 30.
+Reference propensity optimization iteration 35.
+Reference propensity optimization iteration 40.
+Reference propensity optimization iteration 45.
+Prepared shared pilot splits: /projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/results/weight_search_pilots/grid12d_both_starts_benchmark_20261124
+Grid dimensions: 12; combinations per start: 244,140,625; total weight-vector evaluations: 488,281,250.

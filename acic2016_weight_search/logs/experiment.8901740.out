@@ -1,0 +1,6 @@
+identity: completed through sweep 0; training RMSE=1.000958, validation RMSE=0.973527
+identity: sweep 1, finished x_1; current training RMSE=0.990568
+identity: sweep 1, finished x_2; current training RMSE=0.987958
+identity: sweep 1, finished x_3; current training RMSE=0.987958
+identity: sweep 1, finished x_4; current training RMSE=0.985543
+identity: sweep 1, finished x_5; current training RMSE=0.984214

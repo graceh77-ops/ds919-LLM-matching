@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/src/merge_full_fixed_methods.py", line 172, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/src/merge_full_fixed_methods.py", line 38, in main
+    raise FileNotFoundError(f"Setting {setting} outputs are incomplete: {setting_dir}")
+FileNotFoundError: Setting 1 outputs are incomplete: /projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/fixed_methods_20261207/setting_01

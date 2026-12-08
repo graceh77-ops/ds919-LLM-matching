@@ -1,0 +1,7 @@
+model,test_replications_n,standardized_rmse
+identity_baseline,1540,0.16966700308837887
+identity_searched,1540,0.10792578598650249
+llm_baseline,1540,0.1732128008384351
+llm_searched,1540,0.122339847864816
+pca_mahalanobis,1540,0.16534890591705642
+propensity_score_logit,1540,0.10653128843909916

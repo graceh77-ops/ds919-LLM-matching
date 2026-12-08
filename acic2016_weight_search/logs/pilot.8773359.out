@@ -1,0 +1,4 @@
+Finished identity start: RMSE=0.226789
+Finished llm start: RMSE=0.400735
+Pilot outputs: /projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016_weight_search/results/pilot_runs/pilot_20261120T030137Z
+Candidate evaluations: 582; elapsed: 447.6 seconds

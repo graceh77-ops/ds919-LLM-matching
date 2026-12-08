@@ -1,0 +1,11 @@
+Setting 50: scanned 10/100; completed 10/100; failures 0; elapsed 37.7s
+Setting 50: scanned 20/100; completed 20/100; failures 0; elapsed 75.2s
+Setting 50: scanned 30/100; completed 30/100; failures 0; elapsed 113.3s
+Setting 50: scanned 40/100; completed 40/100; failures 0; elapsed 150.1s
+Setting 50: scanned 50/100; completed 50/100; failures 0; elapsed 187.5s
+Setting 50: scanned 60/100; completed 60/100; failures 0; elapsed 225.4s
+Setting 50: scanned 70/100; completed 70/100; failures 0; elapsed 263.1s
+Setting 50: scanned 80/100; completed 80/100; failures 0; elapsed 300.4s
+Setting 50: scanned 90/100; completed 90/100; failures 0; elapsed 337.5s
+Setting 50: scanned 100/100; completed 100/100; failures 0; elapsed 376.2s
+Setting 50 status: complete; output: /projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/fixed_methods_20261207_retry/setting_50

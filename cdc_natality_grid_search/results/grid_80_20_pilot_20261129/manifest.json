@@ -1,0 +1,83 @@
+{
+  "format_version": 1,
+  "status": "prepared",
+  "input": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/data/processed/pooled_2016_2024/analysis_cohort_singletons.csv",
+  "input_size_bytes": 4351176683,
+  "weights_json": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/results/ps_augmented_matching/deepseek_api/20261102T060435Z/weights.json",
+  "matching_fraction": 0.2,
+  "reference_fraction": 0.8,
+  "reference_counts": {
+    "rows": 24740026,
+    "treated": 1272336,
+    "controls": 23467690,
+    "matching_pool_rows": 6184469
+  },
+  "reference_aipw_att_g": -188.37252905971613,
+  "pilot_rows_from_matching_pool": 30000,
+  "matching_split_fractions": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "matching_split_counts": {
+    "train": {
+      "rows": 17999,
+      "treated": 949
+    },
+    "validation": {
+      "rows": 5999,
+      "treated": 316
+    },
+    "test": {
+      "rows": 6002,
+      "treated": 316
+    }
+  },
+  "seed": 919,
+  "starting_weights": {
+    "MAGER": 7.0,
+    "MRACEHISP": 6.0,
+    "MEDUC": 7.0,
+    "CIG0_R": 9.0,
+    "PRIORLIVE": 6.0,
+    "PRIORDEAD": 3.0,
+    "BMI_R": 6.0,
+    "RF_PDIAB": 4.0,
+    "RF_PHYPE": 4.0,
+    "SEX": 1.0,
+    "birth_year": 5.0,
+    "PROPENSITY_SCORE": 10.0
+  },
+  "grid_fields": [
+    "MAGER",
+    "MRACEHISP",
+    "MEDUC",
+    "CIG0_R",
+    "PRIORLIVE",
+    "PRIORDEAD",
+    "BMI_R",
+    "RF_PDIAB",
+    "RF_PHYPE",
+    "SEX",
+    "birth_year",
+    "PROPENSITY_SCORE"
+  ],
+  "multipliers": [
+    0.1,
+    0.5,
+    1.0,
+    2.0,
+    10.0
+  ],
+  "starts": [
+    "identity",
+    "llm"
+  ],
+  "combinations_per_start": 244140625,
+  "total_weight_vectors": 488281250,
+  "reference_is_disjoint_from_matching_pool": true,
+  "test_used_during_search": false,
+  "prepared_signature": "0084bb68493eb348f1c391955242a3a20e4d0adf03d029f2631970b46125b766",
+  "prepared_at_utc": "2026-11-30T05:09:50.143953+00:00",
+  "prepared_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/grid_80_20_pilot_20261129"
+}

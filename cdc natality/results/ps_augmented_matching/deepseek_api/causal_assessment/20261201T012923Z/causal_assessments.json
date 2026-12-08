@@ -1,0 +1,131 @@
+{
+  "assessments": [
+    {
+      "field": "BMI_R",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 3,
+      "treatment_relevance": "Pre-pregnancy BMI is plausibly associated with smoking behavior; direction and strength here are unknown.",
+      "outcome_relevance": "Pre-pregnancy BMI is an established determinant of birthweight independent of smoking.",
+      "temporal_or_causal_role": "Baseline pre-pregnancy characteristic; plausible pre-treatment common cause.",
+      "evidence_basis": "established",
+      "confidence": "high",
+      "potential_adjustment_concern": "Categorical recode may lose information; nonlinearity possible."
+    },
+    {
+      "field": "CIG0_R",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 4,
+      "treatment_relevance": "Pre-pregnancy smoking is a strong predictor of smoking during pregnancy.",
+      "outcome_relevance": "Prior smoking may influence birthweight through cumulative or persistent biological effects not fully captured by current smoking.",
+      "temporal_or_causal_role": "Measured before pregnancy and before treatment; a strong pre-treatment common cause.",
+      "evidence_basis": "established",
+      "confidence": "high",
+      "potential_adjustment_concern": "If prior smoking affects birthweight only through current smoking, it could be a proxy; still defensible as a pre-treatment confounder."
+    },
+    {
+      "field": "MAGER",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 3,
+      "treatment_relevance": "Maternal age is plausibly associated with smoking during pregnancy, with younger and older ages showing different smoking patterns; direction and strength in this cohort are unknown.",
+      "outcome_relevance": "Age is a well-established correlate of birthweight through biological and social pathways independent of smoking.",
+      "temporal_or_causal_role": "Determined before pregnancy and before treatment assignment; a plausible pre-treatment common cause.",
+      "evidence_basis": "established",
+      "confidence": "high",
+      "potential_adjustment_concern": "Age may have nonlinear effects; categorization or flexible terms may be needed."
+    },
+    {
+      "field": "MEDUC",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 3,
+      "treatment_relevance": "Education is plausibly associated with smoking during pregnancy through knowledge and socioeconomic pathways; strength here is unknown.",
+      "outcome_relevance": "Education plausibly influences birthweight through socioeconomic and health-behavior pathways independent of smoking.",
+      "temporal_or_causal_role": "Generally established before pregnancy; plausible pre-treatment common cause.",
+      "evidence_basis": "plausible",
+      "confidence": "medium",
+      "potential_adjustment_concern": "May be correlated with race/ethnicity and income; potential multicollinearity but not a reason to omit."
+    },
+    {
+      "field": "MRACEHISP",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 3,
+      "treatment_relevance": "Race/Hispanic origin is plausibly associated with smoking prevalence through structural and social factors; empirical strength here is unknown.",
+      "outcome_relevance": "Strongly associated with birthweight through social, economic, and health-system pathways not mediated by smoking.",
+      "temporal_or_causal_role": "A fixed social-context characteristic determined before pregnancy; plausible pre-treatment common cause, though not a biological cause.",
+      "evidence_basis": "plausible",
+      "confidence": "medium",
+      "potential_adjustment_concern": "Adjustment may partly reflect structural inequities; interpret as a social-context covariate, not a biological cause."
+    },
+    {
+      "field": "PRIORDEAD",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 2,
+      "treatment_relevance": "Prior infant loss may plausibly affect subsequent smoking behavior, but evidence is limited and the field is rare.",
+      "outcome_relevance": "Prior loss may be associated with subsequent birthweight through maternal health or stress pathways.",
+      "temporal_or_causal_role": "Prior pregnancy history determined before the index pregnancy; plausible but uncertain pre-treatment common cause.",
+      "evidence_basis": "plausible",
+      "confidence": "low",
+      "potential_adjustment_concern": "Rare and possibly correlated with PRIORLIVE; sparse cells may destabilize matching."
+    },
+    {
+      "field": "PRIORLIVE",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 3,
+      "treatment_relevance": "Parity is plausibly associated with smoking behavior in subsequent pregnancies; strength here is unknown.",
+      "outcome_relevance": "Parity is an established determinant of birthweight independent of smoking.",
+      "temporal_or_causal_role": "Prior pregnancy history determined before the index pregnancy; plausible pre-treatment common cause.",
+      "evidence_basis": "established",
+      "confidence": "high",
+      "potential_adjustment_concern": "Parity may interact with age; consider joint or flexible specification."
+    },
+    {
+      "field": "RF_PDIAB",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 2,
+      "treatment_relevance": "Pre-pregnancy diabetes may be associated with smoking behavior through health status, but evidence is limited.",
+      "outcome_relevance": "Pre-pregnancy diabetes is an established determinant of birthweight independent of smoking.",
+      "temporal_or_causal_role": "Baseline pre-pregnancy health characteristic; plausible pre-treatment common cause.",
+      "evidence_basis": "plausible",
+      "confidence": "medium",
+      "potential_adjustment_concern": "Relatively rare; may be correlated with BMI."
+    },
+    {
+      "field": "RF_PHYPE",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 2,
+      "treatment_relevance": "Pre-pregnancy hypertension may be associated with smoking behavior through health status, but evidence is limited.",
+      "outcome_relevance": "Pre-pregnancy hypertension is an established determinant of birthweight independent of smoking.",
+      "temporal_or_causal_role": "Baseline pre-pregnancy health characteristic; plausible pre-treatment common cause.",
+      "evidence_basis": "plausible",
+      "confidence": "medium",
+      "potential_adjustment_concern": "Relatively rare; may be correlated with BMI and diabetes."
+    },
+    {
+      "field": "SEX",
+      "likely_role": "outcome predictor only",
+      "confounding_priority_score": 1,
+      "treatment_relevance": "Infant sex is not an established cause of maternal smoking during pregnancy and is determined at conception.",
+      "outcome_relevance": "Infant sex strongly predicts birthweight.",
+      "temporal_or_causal_role": "Determined at conception, after treatment initiation; not a pre-treatment confounder.",
+      "evidence_basis": "established",
+      "confidence": "high",
+      "potential_adjustment_concern": "Adjusting for sex may improve precision but does not address confounding; not a confounder."
+    },
+    {
+      "field": "birth_year",
+      "likely_role": "potential confounder",
+      "confounding_priority_score": 2,
+      "treatment_relevance": "Calendar year may capture secular changes in smoking prevalence and population composition; strength here is unknown.",
+      "outcome_relevance": "Calendar year may capture changes in birthweight distribution through policy, population, and measurement shifts.",
+      "temporal_or_causal_role": "Determined before birth and treatment; a plausible pre-treatment common cause at the population level.",
+      "evidence_basis": "plausible",
+      "confidence": "low",
+      "potential_adjustment_concern": "May induce overadjustment for trends or reflect measurement changes; interpret cautiously."
+    }
+  ],
+  "propensity_score_coordinate": {
+    "matching_priority_score": 3,
+    "rationale": "A propensity score can summarize measured pre-treatment treatment predictors and support balance when appropriately estimated, but it is derived from the listed covariates, adds no new source information, and may be redundant with them; without observed data or diagnostics its empirical quality here is unknown.",
+    "evidence_basis": "plausible",
+    "confidence": "medium"
+  }
+}

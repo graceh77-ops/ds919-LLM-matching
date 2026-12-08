@@ -1,4 +1,4 @@
-"""Build the disjoint 80% AIPW reference and matching-pool grid pilot."""
+"""Prepare a 95% AIPW reference and five disjoint 1% matching samples."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from grid_common import (
     DEFAULT_INPUT,
     DEFAULT_WEIGHTS,
     FIELD_ORDER,
+    MATCHING_FOLDS,
     MULTIPLIERS,
     PROPENSITY_SCORE_WEIGHT_FIELD,
     STARTS,
@@ -20,20 +21,15 @@ from grid_common import (
     prepare_matching_split,
     prepared_signature,
     read_weights,
-    split_matching_pilot,
-    split_reference_and_sample_matching_pool,
+    split_matching_group,
+    split_reference_and_five_matching_groups,
 )
-
-
-PROJECT_DIR = Path(__file__).resolve().parents[1]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--weights-json", type=Path, default=DEFAULT_WEIGHTS)
-    parser.add_argument("--matching-fraction", type=float, default=0.20)
-    parser.add_argument("--pilot-rows", type=int, default=30_000)
     parser.add_argument("--seed", type=int, default=919)
     parser.add_argument("--multipliers", type=float, nargs="+", default=list(MULTIPLIERS))
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -43,8 +39,6 @@ def main() -> int:
         parser.error(f"Cohort CSV not found: {args.input}")
     if not args.weights_json.is_file():
         parser.error(f"PS-augmented LLM weights not found: {args.weights_json}")
-    if args.pilot_rows < 100:
-        parser.error("--pilot-rows must be at least 100")
     if not args.multipliers or len(set(args.multipliers)) != len(args.multipliers):
         parser.error("--multipliers must be nonempty and unique")
     if any(value <= 0 for value in args.multipliers):
@@ -55,58 +49,68 @@ def main() -> int:
     output_dir.mkdir(parents=True, exist_ok=False)
 
     print(
-        f"Partitioning cohort: reference={1 - args.matching_fraction:.0%}; "
-        f"matching pool={args.matching_fraction:.0%}.",
+        "Creating five disjoint matching groups (~1% each); the remaining ~95% "
+        "will be the AIPW reference.",
         flush=True,
     )
-    reference_source, reference_counts, matching_sample = split_reference_and_sample_matching_pool(
-        args.input, args.matching_fraction, args.pilot_rows, args.seed
+    reference_source, reference_counts, matching_groups = split_reference_and_five_matching_groups(
+        args.input, args.seed
     )
     print(
-        f"Reference rows={reference_counts['rows']:,}; sampled matching rows="
-        f"{len(matching_sample):,} of {reference_counts['matching_pool_rows']:,}.",
+        f"Reference rows={reference_counts['rows']:,}; matching rows="
+        f"{reference_counts['matching_pool_rows']:,}; groups="
+        f"{reference_counts['matching_group_rows']}",
         flush=True,
     )
 
-    print("Fitting AIPW reference using only the reference partition.", flush=True)
+    print("Estimating the AIPW reference on the disjoint ~95% reference partition.", flush=True)
     reference_att, reference_estimates = estimate_reference_aipw(reference_source, reference_counts)
     _atomic_json(output_dir / "aipw_reference.json", reference_estimates)
 
-    splits = split_matching_pilot(matching_sample, args.seed)
-    split_counts = {}
-    for name in ("train", "validation"):
-        print(f"Preparing {name} matching sample ({len(splits[name]):,} rows).", flush=True)
-        prepared = prepare_matching_split(name, splits[name], use_ps=True)
-        _atomic_pickle(output_dir / f"{name}.pkl", prepared)
-        split_counts[name] = {
-            "rows": int(len(splits[name])),
-            "treated": int(splits[name]["treatment_binary"].sum()),
+    split_counts = []
+    for fold_index, sample in enumerate(matching_groups):
+        fold_name = f"fold_{fold_index + 1}"
+        fold_dir = output_dir / fold_name
+        fold_dir.mkdir()
+        split_seed = args.seed + fold_index + 1
+        splits = split_matching_group(sample, split_seed)
+        counts = {"split_seed": split_seed}
+        for name in ("train", "validation"):
+            print(
+                f"Preparing {fold_name} {name}: {len(splits[name]):,} rows.",
+                flush=True,
+            )
+            prepared = prepare_matching_split(f"{fold_name}_{name}", splits[name], use_ps=True)
+            _atomic_pickle(fold_dir / f"{name}.pkl", prepared)
+            counts[name] = {
+                "rows": int(len(splits[name])),
+                "treated": int(splits[name]["treatment_binary"].sum()),
+            }
+        _atomic_pickle(fold_dir / "test.pkl", splits["test"])
+        counts["test"] = {
+            "rows": int(len(splits["test"])),
+            "treated": int(splits["test"]["treatment_binary"].sum()),
         }
+        split_counts.append(counts)
+        matching_groups[fold_index] = sample.iloc[0:0].copy()
+        del sample, splits
 
-    # Save raw test rows; the merger prepares and evaluates them only after
-    # every shard has completed and both validation winners are fixed.
-    _atomic_pickle(output_dir / "test_sample.pkl", splits["test"])
-    split_counts["test"] = {
-        "rows": int(len(splits["test"])),
-        "treated": int(splits["test"]["treatment_binary"].sum()),
-    }
     _atomic_pickle(output_dir / "llm_weights.pkl", weights)
-
     grid_fields = [*FIELD_ORDER, PROPENSITY_SCORE_WEIGHT_FIELD]
     combinations = len(args.multipliers) ** len(grid_fields)
     manifest = {
-        "format_version": 1,
+        "format_version": 2,
         "status": "prepared",
         "input": str(args.input.resolve()),
         "input_size_bytes": args.input.stat().st_size,
         "weights_json": str(args.weights_json.resolve()),
-        "matching_fraction": float(args.matching_fraction),
-        "reference_fraction": float(1 - args.matching_fraction),
+        "reference_fraction_target": 0.95,
+        "matching_fraction_target": 0.05,
+        "matching_groups_n": MATCHING_FOLDS,
         "reference_counts": reference_counts,
         "reference_aipw_att_g": reference_att,
-        "pilot_rows_from_matching_pool": int(args.pilot_rows),
         "matching_split_fractions": {"train": 0.6, "validation": 0.2, "test": 0.2},
-        "matching_split_counts": split_counts,
+        "matching_split_counts_by_fold": split_counts,
         "seed": int(args.seed),
         "starting_weights": weights,
         "grid_fields": grid_fields,
@@ -114,17 +118,19 @@ def main() -> int:
         "starts": list(STARTS),
         "combinations_per_start": combinations,
         "total_weight_vectors": len(STARTS) * combinations,
-        "reference_is_disjoint_from_matching_pool": True,
+        "validation_aggregation": "mean absolute ATT gap from the shared AIPW reference across five validation folds",
+        "reference_is_disjoint_from_all_matching_groups": True,
         "test_used_during_search": False,
     }
     manifest["prepared_signature"] = prepared_signature(manifest)
     manifest["prepared_at_utc"] = datetime.now(timezone.utc).isoformat()
     manifest["prepared_dir"] = str(output_dir)
     _atomic_json(output_dir / "manifest.json", manifest)
-    print(f"Reference AIPW ATT: {reference_att:.4f} g.", flush=True)
+    print(f"AIPW reference ATT: {reference_att:.4f} g.", flush=True)
     print(
-        f"Prepared pilot: {len(grid_fields)} dimensions, {combinations:,} combinations/start, "
-        f"{manifest['total_weight_vectors']:,} weight vectors total.",
+        f"Prepared {MATCHING_FOLDS} matching folds; {len(grid_fields)} grid dimensions; "
+        f"{combinations:,} combinations/start; {manifest['total_weight_vectors']:,} "
+        "weight vectors total.",
         flush=True,
     )
     print(f"Output: {output_dir}", flush=True)

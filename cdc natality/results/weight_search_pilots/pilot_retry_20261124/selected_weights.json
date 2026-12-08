@@ -1,0 +1,44 @@
+{
+  "coordinate_identity_selected": {
+    "MAGER": 1.0,
+    "MRACEHISP": 1.0,
+    "MEDUC": 1.0,
+    "CIG0_R": 1.0,
+    "PRIORLIVE": 1.0,
+    "PRIORDEAD": 1.0,
+    "BMI_R": 1.0,
+    "RF_PDIAB": 1.0,
+    "RF_PHYPE": 1.0,
+    "SEX": 1.0,
+    "birth_year": 1.0,
+    "PROPENSITY_SCORE": 1.0
+  },
+  "coordinate_llm_selected": {
+    "MAGER": 70.0,
+    "MRACEHISP": 60.0,
+    "MEDUC": 0.7000000000000001,
+    "CIG0_R": 18.0,
+    "PRIORLIVE": 6.0,
+    "PRIORDEAD": 30.0,
+    "BMI_R": 6.0,
+    "RF_PDIAB": 0.4,
+    "RF_PHYPE": 40.0,
+    "SEX": 1.0,
+    "birth_year": 5.0,
+    "PROPENSITY_SCORE": 20.0
+  },
+  "grid_llm_selected": {
+    "BMI_R": 6.0,
+    "CIG0_R": 0.9,
+    "MAGER": 3.5,
+    "MEDUC": 7.0,
+    "MRACEHISP": 6.0,
+    "PRIORDEAD": 3.0,
+    "PRIORLIVE": 6.0,
+    "PROPENSITY_SCORE": 20.0,
+    "RF_PDIAB": 4.0,
+    "RF_PHYPE": 4.0,
+    "SEX": 1.0,
+    "birth_year": 5.0
+  }
+}

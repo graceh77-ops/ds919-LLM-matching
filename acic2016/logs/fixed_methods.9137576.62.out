@@ -1,0 +1,11 @@
+Setting 62: scanned 10/100; completed 10/100; failures 0; elapsed 39.4s
+Setting 62: scanned 20/100; completed 20/100; failures 0; elapsed 78.4s
+Setting 62: scanned 30/100; completed 30/100; failures 0; elapsed 117.2s
+Setting 62: scanned 40/100; completed 40/100; failures 0; elapsed 156.7s
+Setting 62: scanned 50/100; completed 50/100; failures 0; elapsed 195.0s
+Setting 62: scanned 60/100; completed 60/100; failures 0; elapsed 233.7s
+Setting 62: scanned 70/100; completed 70/100; failures 0; elapsed 272.4s
+Setting 62: scanned 80/100; completed 80/100; failures 0; elapsed 311.6s
+Setting 62: scanned 90/100; completed 90/100; failures 0; elapsed 350.4s
+Setting 62: scanned 100/100; completed 100/100; failures 0; elapsed 389.3s
+Setting 62 status: complete; output: /projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/fixed_methods_20261207_retry/setting_62

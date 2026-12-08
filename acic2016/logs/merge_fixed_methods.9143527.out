@@ -1,0 +1,13 @@
+Merged 77 settings and 7,700 replications into /projectnb/ds919/students/graceh77/ds919-LLM-matching/acic2016/results/fixed_methods_20261207_retry
+method | pooled RMSE | mean setting RMSE | wins vs identity / PS / PCA | mean max SMD
+propensity_score_logit | 0.5967 | 0.5671 | 77/77 / 0/77 / 77/77 | 0.0814
+pca_ps_augmented_mahalanobis | 0.9050 | 0.8822 | 77/77 / 0/77 / 76/77 | 0.2801
+llm_prior_judgment_ps_augmented_generalized_mahalanobis | 0.9363 | 0.9177 | 76/77 / 0/77 / 35/77 | 0.3325
+pca_mahalanobis | 0.9371 | 0.9130 | 77/77 / 0/77 / 0/77 | 0.2923
+llm_evidence_focused_ps_augmented_generalized_mahalanobis | 0.9419 | 0.9234 | 77/77 / 0/77 / 32/77 | 0.3294
+llm_causal_assessment_ps_augmented_generalized_mahalanobis | 0.9420 | 0.9227 | 76/77 / 0/77 / 29/77 | 0.3381
+identity_ps_augmented_generalized_mahalanobis | 0.9603 | 0.9410 | 77/77 / 0/77 / 13/77 | 0.3365
+llm_evidence_focused_generalized_mahalanobis | 0.9871 | 0.9666 | 35/77 / 0/77 / 0/77 | 0.3447
+identity_generalized_mahalanobis | 0.9874 | 0.9668 | 0/77 / 0/77 / 0/77 | 0.3450
+llm_prior_judgment_generalized_mahalanobis | 0.9896 | 0.9685 | 29/77 / 0/77 / 0/77 | 0.3507
+llm_causal_assessment_generalized_mahalanobis | 0.9905 | 0.9691 | 30/77 / 0/77 / 0/77 | 0.3543

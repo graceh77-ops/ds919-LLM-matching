@@ -1,0 +1,179 @@
+{
+  "status": "complete",
+  "prepared_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/fixed_25x0p2_prepared_20261206",
+  "source_prepared_signature": "f4725267f44543c70f0a0a0285c9b26c7cb53fbc1f44dfeb4be7aff2178123e7",
+  "results_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/fixed_25x0p2_group_results_20261206",
+  "reference_aipw_att_g": -188.4708991007726,
+  "groups_n": 25,
+  "group_rows": [
+    {
+      "group": 1,
+      "rows": 61834,
+      "treated": 3175,
+      "controls": 58659
+    },
+    {
+      "group": 2,
+      "rows": 61833,
+      "treated": 3175,
+      "controls": 58658
+    },
+    {
+      "group": 3,
+      "rows": 61834,
+      "treated": 3177,
+      "controls": 58657
+    },
+    {
+      "group": 4,
+      "rows": 61832,
+      "treated": 3177,
+      "controls": 58655
+    },
+    {
+      "group": 5,
+      "rows": 61832,
+      "treated": 3177,
+      "controls": 58655
+    },
+    {
+      "group": 6,
+      "rows": 61832,
+      "treated": 3177,
+      "controls": 58655
+    },
+    {
+      "group": 7,
+      "rows": 61833,
+      "treated": 3177,
+      "controls": 58656
+    },
+    {
+      "group": 8,
+      "rows": 61833,
+      "treated": 3177,
+      "controls": 58656
+    },
+    {
+      "group": 9,
+      "rows": 61834,
+      "treated": 3177,
+      "controls": 58657
+    },
+    {
+      "group": 10,
+      "rows": 61834,
+      "treated": 3177,
+      "controls": 58657
+    },
+    {
+      "group": 11,
+      "rows": 61834,
+      "treated": 3178,
+      "controls": 58656
+    },
+    {
+      "group": 12,
+      "rows": 61834,
+      "treated": 3177,
+      "controls": 58657
+    },
+    {
+      "group": 13,
+      "rows": 61834,
+      "treated": 3176,
+      "controls": 58658
+    },
+    {
+      "group": 14,
+      "rows": 61834,
+      "treated": 3176,
+      "controls": 58658
+    },
+    {
+      "group": 15,
+      "rows": 61834,
+      "treated": 3175,
+      "controls": 58659
+    },
+    {
+      "group": 16,
+      "rows": 61835,
+      "treated": 3176,
+      "controls": 58659
+    },
+    {
+      "group": 17,
+      "rows": 61835,
+      "treated": 3176,
+      "controls": 58659
+    },
+    {
+      "group": 18,
+      "rows": 61837,
+      "treated": 3177,
+      "controls": 58660
+    },
+    {
+      "group": 19,
+      "rows": 61837,
+      "treated": 3178,
+      "controls": 58659
+    },
+    {
+      "group": 20,
+      "rows": 61839,
+      "treated": 3178,
+      "controls": 58661
+    },
+    {
+      "group": 21,
+      "rows": 61838,
+      "treated": 3176,
+      "controls": 58662
+    },
+    {
+      "group": 22,
+      "rows": 61838,
+      "treated": 3176,
+      "controls": 58662
+    },
+    {
+      "group": 23,
+      "rows": 61837,
+      "treated": 3176,
+      "controls": 58661
+    },
+    {
+      "group": 24,
+      "rows": 61836,
+      "treated": 3176,
+      "controls": 58660
+    },
+    {
+      "group": 25,
+      "rows": 61836,
+      "treated": 3176,
+      "controls": 58660
+    }
+  ],
+  "fixed_methods": [
+    "identity_covariates_only",
+    "pca_covariates_only",
+    "propensity_score_logit",
+    "identity_ps_augmented",
+    "pca_ps_augmented",
+    "llm_prior_covariates_only",
+    "llm_prior_column_normalized_sensitivity",
+    "llm_prior_ps_augmented",
+    "llm_evidence_covariates_only",
+    "llm_evidence_column_normalized_sensitivity",
+    "llm_evidence_ps_augmented",
+    "llm_causal_covariates_only",
+    "llm_causal_column_normalized_sensitivity",
+    "llm_causal_ps_augmented"
+  ],
+  "matching_design": "25 disjoint groups from the existing 5% pool; each method matches only within its group.",
+  "rmse_definition": "Square root of the mean squared group-level matched ATT errors versus the shared 95% AIPW reference.",
+  "independence_note": "The groups are disjoint partitions of one fixed 5% sample and share one AIPW reference; they are not 25 independent draws from the full population."
+}
