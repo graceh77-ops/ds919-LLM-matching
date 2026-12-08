@@ -1,0 +1,89 @@
+{
+  "status": "complete",
+  "prepared_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/fixed_10x0p5_fresh_prepared_20261207",
+  "source_prepared_signature": "6b837eebc61e0369d2e28264cfc4a5e0ca70d94311bbd7d8e5d131a2f47c4712",
+  "results_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/fixed_10x0p5_fresh_scores_20261207",
+  "reference_aipw_att_g": -188.20079449090625,
+  "groups_n": 10,
+  "group_rows": [
+    {
+      "group": 1,
+      "rows": 154752,
+      "treated": 8026,
+      "controls": 146726
+    },
+    {
+      "group": 2,
+      "rows": 154754,
+      "treated": 8026,
+      "controls": 146728
+    },
+    {
+      "group": 3,
+      "rows": 154754,
+      "treated": 8024,
+      "controls": 146730
+    },
+    {
+      "group": 4,
+      "rows": 154754,
+      "treated": 8024,
+      "controls": 146730
+    },
+    {
+      "group": 5,
+      "rows": 154755,
+      "treated": 8025,
+      "controls": 146730
+    },
+    {
+      "group": 6,
+      "rows": 154755,
+      "treated": 8024,
+      "controls": 146731
+    },
+    {
+      "group": 7,
+      "rows": 154754,
+      "treated": 8025,
+      "controls": 146729
+    },
+    {
+      "group": 8,
+      "rows": 154750,
+      "treated": 8024,
+      "controls": 146726
+    },
+    {
+      "group": 9,
+      "rows": 154751,
+      "treated": 8024,
+      "controls": 146727
+    },
+    {
+      "group": 10,
+      "rows": 154751,
+      "treated": 8024,
+      "controls": 146727
+    }
+  ],
+  "fixed_methods": [
+    "identity_covariates_only",
+    "pca_covariates_only",
+    "propensity_score_logit",
+    "identity_ps_augmented",
+    "pca_ps_augmented",
+    "llm_prior_judgment_covariates_only",
+    "llm_prior_judgment_column_normalized_sensitivity",
+    "llm_prior_judgment_ps_augmented",
+    "llm_evidence_covariates_only",
+    "llm_evidence_column_normalized_sensitivity",
+    "llm_evidence_ps_augmented",
+    "llm_causal_covariates_only",
+    "llm_causal_column_normalized_sensitivity",
+    "llm_causal_ps_augmented"
+  ],
+  "matching_design": "10 disjoint groups from the existing matching pool; each method matches only within its group.",
+  "rmse_definition": "Square root of the mean squared group-level matched ATT errors versus the shared 95% AIPW reference.",
+  "independence_note": "The groups are disjoint partitions of one fixed 5% sample and share one AIPW reference; they are not 25 independent draws from the full population."
+}

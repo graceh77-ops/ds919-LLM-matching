@@ -1,0 +1,159 @@
+{
+  "format_version": 2,
+  "status": "prepared",
+  "input": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/data/processed/pooled_2016_2024/analysis_cohort_singletons.csv",
+  "input_size_bytes": 4351176683,
+  "weights_json": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc natality/results/ps_augmented_matching/deepseek_api/20261102T060435Z/weights.json",
+  "reference_fraction_target": 0.95,
+  "matching_fraction_target": 0.05,
+  "matching_groups_n": 5,
+  "reference_counts": {
+    "rows": 29378626,
+    "treated": 1510755,
+    "controls": 27867871,
+    "matching_pool_rows": 1545869,
+    "matching_group_rows": [
+      309122,
+      309976,
+      308505,
+      309153,
+      309113
+    ],
+    "matching_group_treated": [
+      15865,
+      15809,
+      15825,
+      15895,
+      16019
+    ]
+  },
+  "reference_aipw_att_g": -188.4708991007726,
+  "matching_split_fractions": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "matching_split_counts_by_fold": [
+    {
+      "split_seed": 920,
+      "train": {
+        "rows": 185473,
+        "treated": 9518
+      },
+      "validation": {
+        "rows": 61825,
+        "treated": 3172
+      },
+      "test": {
+        "rows": 61824,
+        "treated": 3175
+      }
+    },
+    {
+      "split_seed": 921,
+      "train": {
+        "rows": 185987,
+        "treated": 9485
+      },
+      "validation": {
+        "rows": 61995,
+        "treated": 3162
+      },
+      "test": {
+        "rows": 61994,
+        "treated": 3162
+      }
+    },
+    {
+      "split_seed": 922,
+      "train": {
+        "rows": 185101,
+        "treated": 9494
+      },
+      "validation": {
+        "rows": 61702,
+        "treated": 3166
+      },
+      "test": {
+        "rows": 61702,
+        "treated": 3165
+      }
+    },
+    {
+      "split_seed": 923,
+      "train": {
+        "rows": 185491,
+        "treated": 9537
+      },
+      "validation": {
+        "rows": 61831,
+        "treated": 3179
+      },
+      "test": {
+        "rows": 61831,
+        "treated": 3179
+      }
+    },
+    {
+      "split_seed": 924,
+      "train": {
+        "rows": 185469,
+        "treated": 9612
+      },
+      "validation": {
+        "rows": 61820,
+        "treated": 3202
+      },
+      "test": {
+        "rows": 61824,
+        "treated": 3205
+      }
+    }
+  ],
+  "seed": 919,
+  "starting_weights": {
+    "MAGER": 7.0,
+    "MRACEHISP": 6.0,
+    "MEDUC": 7.0,
+    "CIG0_R": 9.0,
+    "PRIORLIVE": 6.0,
+    "PRIORDEAD": 3.0,
+    "BMI_R": 6.0,
+    "RF_PDIAB": 4.0,
+    "RF_PHYPE": 4.0,
+    "SEX": 1.0,
+    "birth_year": 5.0,
+    "PROPENSITY_SCORE": 10.0
+  },
+  "grid_fields": [
+    "MAGER",
+    "MRACEHISP",
+    "MEDUC",
+    "CIG0_R",
+    "PRIORLIVE",
+    "PRIORDEAD",
+    "BMI_R",
+    "RF_PDIAB",
+    "RF_PHYPE",
+    "SEX",
+    "birth_year",
+    "PROPENSITY_SCORE"
+  ],
+  "multipliers": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "starts": [
+    "identity",
+    "llm"
+  ],
+  "combinations_per_start": 531441,
+  "total_weight_vectors": 1062882,
+  "validation_aggregation": "mean absolute ATT gap from the shared AIPW reference across five validation folds",
+  "reference_is_disjoint_from_all_matching_groups": true,
+  "test_used_during_search": false,
+  "prepared_signature": "f4725267f44543c70f0a0a0285c9b26c7cb53fbc1f44dfeb4be7aff2178123e7",
+  "prepared_at_utc": "2026-11-30T07:35:21.565295+00:00",
+  "prepared_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/grid_95_5_five_1pct_20261130"
+}

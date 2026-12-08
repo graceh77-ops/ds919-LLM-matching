@@ -1,0 +1,105 @@
+{
+  "status": "complete",
+  "prepared_signature": "f4725267f44543c70f0a0a0285c9b26c7cb53fbc1f44dfeb4be7aff2178123e7",
+  "prepared_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/grid_95_5_five_1pct_20261130",
+  "reference_aipw_att_g": -188.4708991007726,
+  "reference_rows": 29378626,
+  "matching_rows": 1545869,
+  "matching_treated": 79413,
+  "matching_controls": 1466456,
+  "groups_combined": [
+    {
+      "fold": 1,
+      "rows": 309122,
+      "treated": 15865,
+      "controls": 293257
+    },
+    {
+      "fold": 2,
+      "rows": 309976,
+      "treated": 15809,
+      "controls": 294167
+    },
+    {
+      "fold": 3,
+      "rows": 308505,
+      "treated": 15825,
+      "controls": 292680
+    },
+    {
+      "fold": 4,
+      "rows": 309153,
+      "treated": 15895,
+      "controls": 293258
+    },
+    {
+      "fold": 5,
+      "rows": 309113,
+      "treated": 16019,
+      "controls": 293094
+    }
+  ],
+  "matching_design": "One match across the pooled five disjoint 1% groups; cross-group matches are allowed.",
+  "fixed_methods": [
+    "identity_covariates_only",
+    "pca_covariates_only",
+    "propensity_score_logit",
+    "identity_ps_augmented",
+    "pca_ps_augmented",
+    "llm_prior_covariates_only",
+    "llm_prior_column_normalized_sensitivity",
+    "llm_prior_ps_augmented",
+    "llm_evidence_covariates_only",
+    "llm_evidence_column_normalized_sensitivity",
+    "llm_evidence_ps_augmented",
+    "llm_causal_covariates_only",
+    "llm_causal_column_normalized_sensitivity",
+    "llm_causal_ps_augmented"
+  ],
+  "llm_weight_sets": {
+    "prior": {
+      "MAGER": 6,
+      "MRACEHISP": 7,
+      "MEDUC": 6,
+      "CIG0_R": 9,
+      "PRIORLIVE": 6,
+      "PRIORDEAD": 4,
+      "BMI_R": 7,
+      "RF_PDIAB": 5,
+      "RF_PHYPE": 5,
+      "SEX": 8,
+      "birth_year": 5,
+      "PROPENSITY_SCORE": 10
+    },
+    "evidence": {
+      "MAGER": 7,
+      "MRACEHISP": 6,
+      "MEDUC": 7,
+      "CIG0_R": 9,
+      "PRIORLIVE": 6,
+      "PRIORDEAD": 3,
+      "BMI_R": 6,
+      "RF_PDIAB": 4,
+      "RF_PHYPE": 4,
+      "SEX": 1,
+      "birth_year": 5,
+      "PROPENSITY_SCORE": 10
+    },
+    "causal": {
+      "BMI_R": 7.5,
+      "CIG0_R": 10.0,
+      "MAGER": 7.5,
+      "MEDUC": 7.5,
+      "MRACEHISP": 7.5,
+      "PRIORDEAD": 5.0,
+      "PRIORLIVE": 7.5,
+      "RF_PDIAB": 5.0,
+      "RF_PHYPE": 5.0,
+      "SEX": 2.5,
+      "birth_year": 5.0,
+      "PROPENSITY_SCORE": 7.5
+    }
+  },
+  "grid_search_results_used": false,
+  "interpretation_note": "Full-pool fixed-method estimates; not a held-out evaluation of grid-selected weights."
+}

@@ -1,0 +1,126 @@
+{
+  "status": "complete",
+  "prepared_signature": "f4725267f44543c70f0a0a0285c9b26c7cb53fbc1f44dfeb4be7aff2178123e7",
+  "prepared_dir": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/grid_95_5_five_1pct_20261130",
+  "grid_selection_source": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/grid_95_5_five_1pct_20261130/shards",
+  "grid_selection_mode": "interim_best_so_far",
+  "interim_checkpoints_scanned": 291,
+  "reference_aipw_att_g": -188.4708991007726,
+  "pooled_test_rows": 309175,
+  "pooled_test_treated": 15886,
+  "pooled_test_controls": 293289,
+  "test_portion_counts_by_fold": [
+    {
+      "fold": 1,
+      "rows": 61824,
+      "treated": 3175
+    },
+    {
+      "fold": 2,
+      "rows": 61994,
+      "treated": 3162
+    },
+    {
+      "fold": 3,
+      "rows": 61702,
+      "treated": 3165
+    },
+    {
+      "fold": 4,
+      "rows": 61831,
+      "treated": 3179
+    },
+    {
+      "fold": 5,
+      "rows": 61824,
+      "treated": 3205
+    }
+  ],
+  "matching_design": "Concatenate the five disjoint 0.2% test portions, then match once across the pooled ~1% test sample.",
+  "grid_weights": {
+    "identity": {
+      "candidate_index": 45624,
+      "validation_gap_g": 1.9433553541566198,
+      "weights": {
+        "MAGER": 0.1,
+        "MRACEHISP": 0.1,
+        "MEDUC": 10.0,
+        "CIG0_R": 0.1,
+        "PRIORLIVE": 10.0,
+        "PRIORDEAD": 10.0,
+        "BMI_R": 1.0,
+        "RF_PDIAB": 10.0,
+        "RF_PHYPE": 0.1,
+        "SEX": 10.0,
+        "birth_year": 1.0,
+        "PROPENSITY_SCORE": 0.1
+      },
+      "checkpoint": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/grid_95_5_five_1pct_20261130/shards/prefix7_shard00000187/checkpoint.json"
+    },
+    "llm": {
+      "candidate_index": 45358,
+      "validation_gap_g": 2.1357784505558355,
+      "weights": {
+        "MAGER": 0.7000000000000001,
+        "MRACEHISP": 0.6000000000000001,
+        "MEDUC": 70.0,
+        "CIG0_R": 0.9,
+        "PRIORLIVE": 60.0,
+        "PRIORDEAD": 30.0,
+        "BMI_R": 0.6000000000000001,
+        "RF_PDIAB": 4.0,
+        "RF_PHYPE": 40.0,
+        "SEX": 10.0,
+        "birth_year": 50.0,
+        "PROPENSITY_SCORE": 10.0
+      },
+      "checkpoint": "/projectnb/ds919/students/graceh77/ds919-LLM-matching/cdc_natality_grid_search/results/grid_95_5_five_1pct_20261130/shards/prefix7_shard00000186/checkpoint.json"
+    }
+  },
+  "fixed_llm_weight_sets": {
+    "prior": {
+      "MAGER": 6,
+      "MRACEHISP": 7,
+      "MEDUC": 6,
+      "CIG0_R": 9,
+      "PRIORLIVE": 6,
+      "PRIORDEAD": 4,
+      "BMI_R": 7,
+      "RF_PDIAB": 5,
+      "RF_PHYPE": 5,
+      "SEX": 8,
+      "birth_year": 5,
+      "PROPENSITY_SCORE": 10
+    },
+    "evidence": {
+      "MAGER": 7,
+      "MRACEHISP": 6,
+      "MEDUC": 7,
+      "CIG0_R": 9,
+      "PRIORLIVE": 6,
+      "PRIORDEAD": 3,
+      "BMI_R": 6,
+      "RF_PDIAB": 4,
+      "RF_PHYPE": 4,
+      "SEX": 1,
+      "birth_year": 5,
+      "PROPENSITY_SCORE": 10
+    },
+    "causal": {
+      "BMI_R": 7.5,
+      "CIG0_R": 10.0,
+      "MAGER": 7.5,
+      "MEDUC": 7.5,
+      "MRACEHISP": 7.5,
+      "PRIORDEAD": 5.0,
+      "PRIORLIVE": 7.5,
+      "RF_PDIAB": 5.0,
+      "RF_PHYPE": 5.0,
+      "SEX": 2.5,
+      "birth_year": 5.0,
+      "PROPENSITY_SCORE": 7.5
+    }
+  },
+  "grid_search_test_data_used_for_selection": false,
+  "interpretation_note": "One pooled test-sample ATT per method; report absolute gaps, not an RMSE across folds. Interim checkpoint results are exploratory and must not be used to alter search decisions."
+}
